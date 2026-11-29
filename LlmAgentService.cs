@@ -1327,7 +1327,7 @@ namespace LLM_AI
         /// parsable — les MÊMES béquilles que les appels d'outils
         /// (SanitizeJsonControlChars puis extraction puis RepairUnescapedQuotes),
         /// appliquées AVANT le renvoi au modèle pour économiser un aller-retour
-        /// LLM. Renvoie le tableau réparé, ou null si aucune forme ne parse —
+        /// LLM (dont les virgules manquantes entre objets). Renvoie le tableau réparé, ou null si aucune forme ne parse —
         /// sans réparation possible, c'est la demande de renvoi qui tranche
         /// (jamais d'invention de recommandation ici).
         /// </summary>
@@ -1349,7 +1349,53 @@ namespace LLM_AI
                 FinalArrayParses(repaired))
                 return repaired;
 
+            // 3) Objets du tableau séparés par un saut de ligne sans virgule
+            // (« [{…}⏎{…}] », style JSONL) — combinable avec la réparation des guillemets.
+            foreach (var candidate in new[] { payload, repaired })
+            {
+                var commas = RepairMissingCommas(candidate);
+                if (!string.Equals(commas, candidate, StringComparison.Ordinal) &&
+                    FinalArrayParses(commas))
+                    return commas;
+            }
+
             return null;
+        }
+
+        /// <summary>
+        /// Insère la virgule manquante entre deux objets adjacents du tableau
+        /// racine (« }⏎{ » → « },⏎{ »). Hors chaînes uniquement ; les objets
+        /// imbriqués ne sont jamais touchés (profondeur 1 = élément du tableau).
+        /// </summary>
+        internal static string RepairMissingCommas(string json)
+        {
+            if (string.IsNullOrEmpty(json)) return json;
+            var sb = new StringBuilder(json.Length + 8);
+            bool inStr = false, esc = false, afterClose = false;
+            int depth = 0;
+            foreach (var c in json)
+            {
+                if (inStr)
+                {
+                    sb.Append(c);
+                    if (esc) esc = false;
+                    else if (c == '\\') esc = true;
+                    else if (c == '"') inStr = false;
+                    continue;
+                }
+                if (c == '"') { inStr = true; afterClose = false; sb.Append(c); continue; }
+                if (char.IsWhiteSpace(c)) { sb.Append(c); continue; }
+                if (c == '{' && depth == 1 && afterClose) sb.Append(',');
+                afterClose = false;
+                if (c == '{' || c == '[') depth++;
+                else if (c == '}' || c == ']')
+                {
+                    depth--;
+                    afterClose = depth == 1 && c == '}';
+                }
+                sb.Append(c);
+            }
+            return sb.ToString();
         }
 
         private static bool FinalArrayParses(string text)

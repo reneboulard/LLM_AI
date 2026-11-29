@@ -41,5 +41,22 @@ namespace LLM_AI.Tests
             var repaired = LlmAgentService.RepairUnescapedQuotes("{\"q\":\"un (kind=\"series\") ici\"}");
             Assert.Equal("un (kind=\"series\") ici", ValueOf(repaired, "q"));
         }
+
+        [Fact]
+        public void RepairMissingCommas_objets_separes_par_un_saut_de_ligne()
+        {
+            // Sortie réelle de gemma4 : « [{…}⏎{…}⏎{…}] » (rejetée 2× avant correctif).
+            var raw = "[{\"title\":\"A\",\"o\":{\"x\":1}}\n{\"title\":\"B { } \\\" \"}\n{\"title\":\"C\"}]";
+            using var doc = JsonDocument.Parse(LlmAgentService.RepairMissingCommas(raw));
+            Assert.Equal(3, doc.RootElement.GetArrayLength());
+            Assert.Equal("B { } \" ", doc.RootElement[1].GetProperty("title").GetString());
+        }
+
+        [Fact]
+        public void RepairMissingCommas_tableau_deja_valide_inchange()
+        {
+            var ok = "[{\"a\":1},{\"b\":{\"c\":2}}]";
+            Assert.Equal(ok, LlmAgentService.RepairMissingCommas(ok));
+        }
     }
 }
