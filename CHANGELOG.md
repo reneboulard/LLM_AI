@@ -17,14 +17,14 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
 ### Ajouté
 - **Niveau du journal du plugin.** Sur la page de configuration, la case « Mode debug » est
   remplacée par une liste « Niveau du journal du plugin » : Normal (bilans, avertissements
-  et erreurs), Debug (ajoute les détails de décision) ou Trace (écrit aussi les prompts et
-  réponses complets du LLM et le détail de chaque élément traité). Trois surcharges
+  et erreurs), Détaillé (ajoute les détails de décision) ou Très détaillé (écrit aussi les
+  prompts et réponses complets du LLM et le détail de chaque élément traité). Trois surcharges
   permettent de régler séparément l'agent LLM, l'identification des enregistrements et le
-  guide TV. Une case « Mode debug » déjà cochée devient « Trace » : rien ne change pour vous.
+  guide TV. Une case « Mode debug » déjà cochée devient « Très détaillé » : rien ne change pour vous.
 
 ### Modifié
 - **Journal plus léger par défaut.** Le détail ligne par ligne de la tâche d'identification
-  (une ligne par film ou série) n'est plus écrit qu'au niveau Trace.
+  (une ligne par film ou série) n'est plus écrit qu'au niveau « Très détaillé ».
 - **Échec d'un favori : message complet.** Quand un favori « À regarder ce soir » ne peut pas
   être enregistré, le journal indique maintenant le type et l'identifiant de l'élément ainsi
   que la cause complète.

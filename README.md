@@ -315,7 +315,7 @@ Créez d'abord une bibliothèque de films pointant vers un dossier vide, puis sa
 nom **exactement** comme dans le tableau de bord d'Emby.
 
 **Je veux faire le point sur ce qui s'est passé.**
-Le journal d'Emby (Tableau de bord → Journaux) contient les lignes marquées `[LLM_AI]`. La quantité de détails se règle dans la configuration (« Niveau du journal du plugin » : Normal, Debug ou Trace) ; Trace écrit aussi les prompts complets, à réserver aux essais.
+Le journal d'Emby (Tableau de bord → Journaux) contient les lignes marquées `[LLM_AI]`. La quantité de détails se règle dans la configuration (« Niveau du journal du plugin » : Normal, Détaillé ou Très détaillé) ; « Très détaillé » écrit aussi les prompts complets, à réserver aux essais.
 
 ---
 

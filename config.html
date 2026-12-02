@@ -949,13 +949,13 @@
                         <div class="selectContainer">
                             <select is="emby-select" id="selLogLevel" label="Niveau du journal du plugin" data-i18n-label="cfg.log.level">
                                 <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Debug</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Trace</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
                             </select>
                         </div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.desc">
-                            Normal : bilans, avertissements et erreurs. Debug : ajoute les détails de
-                            décision. Trace : écrit aussi les prompts et réponses complets du LLM et le
+                            Normal : bilans, avertissements et erreurs. Détaillé (Debug) : ajoute les
+                            détails de décision. Très détaillé (Trace) : écrit aussi les prompts et réponses complets du LLM et le
                             détail de chaque élément traité (journal volumineux, contenu sensible) — à
                             activer ponctuellement.
                         </div>
@@ -963,28 +963,28 @@
                             <select is="emby-select" id="selLogLevelLlm" label="Surcharge — agent LLM" data-i18n-label="cfg.log.llm">
                                 <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
                                 <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Debug</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Trace</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
                             </select>
                         </div>
                         <div class="selectContainer">
                             <select is="emby-select" id="selLogLevelOrphan" label="Surcharge — identification des enregistrements" data-i18n-label="cfg.log.orphan">
                                 <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
                                 <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Debug</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Trace</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
                             </select>
                         </div>
                         <div class="selectContainer">
                             <select is="emby-select" id="selLogLevelEpg" label="Surcharge — guide TV" data-i18n-label="cfg.log.epg">
                                 <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
                                 <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Debug</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Trace</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
                             </select>
                         </div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.domains.desc">
-                            Les surcharges permettent, par exemple, de garder les prompts du LLM en Trace
+                            Les surcharges permettent, par exemple, de garder les prompts du LLM en « Très détaillé »
                             tout en laissant le reste en Normal.
                         </div>
 
