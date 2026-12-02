@@ -1076,11 +1076,13 @@
                             un cache par usager.
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-ui" data-i18n="cfg.tonight.out.h">Où apparaissent les recommandations</h3>
+
+                        <div class="zoneBody zone-ui">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.enabled">Activer la section « À regarder ce soir »</span>
                         </label>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightGenreTagEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.genretag.flag">Ajouter l'étiquette « AI Tonight » aux recommandations « à regarder ce soir »</span>
@@ -1093,7 +1095,6 @@
                             réajoutent. L'étiquette modifie les métadonnées des items — un rafraîchissement
                             Emby peut l'effacer (elle sera réajoutée).
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightCollectionEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.collection.flag">Regrouper les recommandations « à regarder ce soir » dans une collection « AI Tonight »</span>
@@ -1106,7 +1107,6 @@
                             de l'étiquette (les deux peuvent cohabiter). La tâche planifiée de 3 h vide
                             la collection chaque nuit ; elle est re-remplie à l'exécution suivante.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightPlaylistEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.playlist.flag">Remplir une playlist « AI Tonight » avec les recommandations « à regarder ce soir »</span>
@@ -1120,7 +1120,6 @@
                             et de la collection (les trois peuvent cohabiter). La tâche planifiée de 3 h
                             vide aussi la playlist.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightFavoritesEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.favorites.flag">Mettre les recommandations « à regarder ce soir » en favori (favoris éphémères)</span>
@@ -1133,7 +1132,6 @@
                             un item re-favori manuellement par l'usager est retiré quand même
                             (indiscernable d'un favori posé par l'extension).
                         </div>
-
                         <div class="inputContainer">
                             <input is="emby-input" type="text" id="txtTonightUserName"
                                    label="Usager des favoris et de la playlist « AI Tonight »"
@@ -1144,7 +1142,11 @@
                                 Doit être le nom exact d'un usager Emby existant.
                             </div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.tonight.ctx.h">Ce que l'IA prend en compte</h3>
+
+                        <div class="zoneBody zone-svc">
                         <div class="inputContainer">
                         <textarea is="emby-textarea" id="txtTonightIgnoredUsers" rows="3"
                                   label="Comptes ignorés (un nom d'usager Emby par ligne)"
@@ -1159,7 +1161,6 @@
                             (« elodie » = « Élodie »). Vide = aucun changement.
                         </div>
                         </div>
-
                         <div class="inputContainer" style="display:flex;gap:1.5em;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="text" id="txtTonightWindowStart"
@@ -1178,7 +1179,6 @@
                             Fenêtre du guide TV interrogée (ex. 18:00 → 23:59).
                             Début vide = maintenant ; fin vide = 23:59.
                         </div>
-
                         <div class="inputContainer">
                             <input is="emby-input" type="text" id="txtTonightProductionWindow"
                                    label="Période de grande écoute (HH:mm-HH:mm)"
@@ -1191,10 +1191,14 @@
                                 « Rafraîchir » et le chat produisent toujours. Vide = toujours actif.
                             </div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.tonight.engine.h">Instructions de l'IA et limites</h3>
+
+                        <div class="zoneBody zone-prompt">
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtTonightPrompt"
-                                      label="Prompt « ce soir »"
+                                      label="Instructions de l'IA « ce soir » (prompt)"
                                       data-i18n-label="cfg.tonight.prompt"
                                       rows="4"></textarea>
                             <button is="emby-button" type="button" class="raised btnResetPrompt"
@@ -1207,7 +1211,6 @@
                                 récent) y est injecté à l'exécution.
                             </div>
                         </div>
-
                         <div class="inputContainer" style="display:flex;gap:1.5em;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numTonightBatch"
@@ -1218,7 +1221,7 @@
                             </div>
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numTonightCache"
-                                       label="Cache (heures)"
+                                       label="Durée de validité du résultat (cache, heures)"
                                        data-i18n-label="cfg.tonight.cache"
                                        min="0" max="168" />
                                 <div class="fieldDescription" data-i18n-html="cfg.tonight.cache.desc">Durée de validité du cache par usager. 0 = pas de cache (recalcul à chaque ouverture). Défaut 4.</div>
@@ -1238,7 +1241,11 @@
                                 <div class="fieldDescription" data-i18n-html="cfg.tonight.minRec.desc">Si le guide TV et les enregistrements donnent moins de recommandations, complète avec des titres non visionnés de la bibliothèque. Défaut 3.</div>
                             </div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.tonight.binge.h">Séries « prêtes à dévorer »</h3>
+
+                        <div class="zoneBody zone-rec">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkTonightBingeEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.tonight.binge.flag">Signaler les séries « prêtes à dévorer » (stock d'épisodes enregistrés non visionnés)</span>
@@ -1252,7 +1259,6 @@
                             dormante (jamais commencée, gardée « pour un jour de pluie ») n'est jamais
                             signalée : seules les séries encore actives le sont.
                         </div>
-
                         <div class="inputContainer" style="display:flex;gap:1.5em;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numTonightBingeThreshold"
@@ -1268,6 +1274,7 @@
                                        min="1" max="365" />
                                 <div class="fieldDescription" data-i18n-html="cfg.tonight.binge.days.desc">Au moins un épisode de la série doit avoir été ajouté à la bibliothèque dans ces N derniers jours (signal « enregistrement actif »). Défaut 14.</div>
                             </div>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.autorec.h">Enregistrements automatiques</h3>

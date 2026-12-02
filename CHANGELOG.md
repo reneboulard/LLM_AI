@@ -40,6 +40,10 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   traduction des genres), enregistrements automatiques (orange), affichage et alertes (rose,
   où la notification de fin de tâche rejoint les badges et les popups) et apprentissage de
   l'IA (mauve).
+  L'onglet « Ce soir » l'est aussi : où apparaissent les recommandations (rose), ce que l'IA
+  prend en compte (vert), instructions de l'IA et limites (mauve) et séries « prêtes à
+  dévorer » (orange). Deux libellés sont plus clairs : « Instructions de l'IA « ce soir »
+  (prompt) » et « Durée de validité du résultat (cache, heures) ».
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -73,6 +77,10 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   The "TV guide" tab is split the same way: what the AI analyzes (green, with the genre
   translation), automatic recordings (orange), display and alerts (pink, where the end-of-task
   notification joins the badges and popups) and AI learning (purple).
+  The "Tonight" tab is too: where the recommendations appear (pink), what the AI takes into
+  account (green), AI instructions and limits (purple) and "ready to binge" series (orange).
+  Two labels are clearer: "“Tonight” AI instructions (prompt)" and "Result validity (cache,
+  hours)".
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between

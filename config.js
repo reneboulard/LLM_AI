@@ -783,7 +783,7 @@ define(["loading"], function (loading) {
     var TAB_GROUPS = [
         { id: "tab-llm",     i18n: "cfg.tab.llm",     heads: ["cfg.backends.h", "cfg.apikeys.h", "cfg.prompts.h", "cfg.logzone.h"] },
         { id: "tab-guide",   i18n: "cfg.tab.guide",   heads: ["cfg.filters.h", "cfg.autorec.h", "cfg.display.h", "cfg.feedback.h"] },
-        { id: "tab-tonight", i18n: "cfg.tab.tonight", heads: ["cfg.tonight.h"] },
+        { id: "tab-tonight", i18n: "cfg.tab.tonight", heads: ["cfg.tonight.h", "cfg.tonight.out.h", "cfg.tonight.ctx.h", "cfg.tonight.engine.h", "cfg.tonight.binge.h"] },
         { id: "tab-media",   i18n: "cfg.tab.media",   heads: ["cfg.notifs.h", "cfg.strmlib.h", "cfg.orphan.h", "cfg.crosskind.h"] },
         { id: "tab-memory",  i18n: "cfg.tab.memory",  heads: ["cfg.memory.h", "cfg.i18n.h"] },
         { id: "tab-chat",    i18n: "cfg.tab.chat",    heads: ["cfg.chat.h"] },
