@@ -1172,7 +1172,12 @@ define(["loading"], function (loading) {
         // la page affiche et sauvegarde la liste migrée telle quelle.
         view.querySelector("#txtNewReleaseSources").value = cfg.NewReleaseSources || "";
         view.querySelector("#txtRagDirectives").value = cfg.RagDirectives || "";
-        view.querySelector("#chkDebugVerbose").checked = !!cfg.DebugVerbose;
+        // Ancienne case cochée sans niveau enregistré = « trace » (même comportement qu'avant).
+        var lvl = function (v) { v = (v || "").toLowerCase(); return (v === "normal" || v === "debug" || v === "trace") ? v : ""; };
+        view.querySelector("#selLogLevel").value = lvl(cfg.LogLevel) || (cfg.DebugVerbose ? "trace" : "normal");
+        view.querySelector("#selLogLevelLlm").value = lvl(cfg.LogLevelLlm);
+        view.querySelector("#selLogLevelOrphan").value = lvl(cfg.LogLevelOrphan);
+        view.querySelector("#selLogLevelEpg").value = lvl(cfg.LogLevelEpg);
         view.querySelector("#chkWebFetchDirect").checked = cfg.WebFetchDirect !== false;
         view.querySelector("#txtScheduleTask").value = cfg.ScheduleTask || "";
         view.querySelector("#txtScheduleTaskMovies").value = cfg.ScheduleTaskMovies || "";
@@ -1337,7 +1342,12 @@ define(["loading"], function (loading) {
             // puisque la liste migrée vit désormais dans NewReleaseSources).
             NewReleaseSources: view.querySelector("#txtNewReleaseSources").value,
             RagDirectives: view.querySelector("#txtRagDirectives").value,
-            DebugVerbose: view.querySelector("#chkDebugVerbose").checked,
+            // DebugVerbose suit « trace » pour qu'une version antérieure relise le même comportement.
+            DebugVerbose: view.querySelector("#selLogLevel").value === "trace",
+            LogLevel: view.querySelector("#selLogLevel").value,
+            LogLevelLlm: view.querySelector("#selLogLevelLlm").value,
+            LogLevelOrphan: view.querySelector("#selLogLevelOrphan").value,
+            LogLevelEpg: view.querySelector("#selLogLevelEpg").value,
             WebFetchDirect: view.querySelector("#chkWebFetchDirect").checked,
             ScheduleTask: view.querySelector("#txtScheduleTask").value,
             ScheduleTaskMovies: view.querySelector("#txtScheduleTaskMovies").value,
