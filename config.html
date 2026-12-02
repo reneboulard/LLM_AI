@@ -678,10 +678,9 @@
                         <h3 class="sectionTitle zoneHead zone-ai" data-i18n="cfg.backends.h">Serveurs et clés de l'IA (repli par priorité)</h3>
                         <div class="zoneBody zone-ai">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.backends.desc">
-                            Ajoutez un ou plusieurs serveurs LLM — Ollama (local ou cloud) ou Google
-                            Gemini. Chaque LLM a une priorité (1 = essayé en premier) et peut être activé
-                            ou non. Si un serveur ne répond pas, la tâche passe automatiquement au LLM
-                            activé suivant.
+                            Ajoutez un ou plusieurs serveurs d'IA — Ollama (local ou cloud) ou Google
+                            Gemini. Chaque serveur a une priorité (1 = essayé en premier) et peut être activé
+                            ou non. Si un serveur ne répond pas, la tâche passe automatiquement au serveur activé suivant.
                         </div>
 
                         <!-- Conteneur des lignes de backends, rempli dynamiquement par config.js. -->
@@ -690,17 +689,17 @@
                         <div style="margin:0.6em 0 1.2em;">
                             <button is="emby-button" type="button" id="btnAddBackend"
                                     class="raised button-submit" data-i18n="cfg.backends.add">
-                                + Ajouter un LLM
+                                + Ajouter un serveur d'IA
                             </button>
                         </div>
 
                         <div class="inputContainer" style="max-width:420px;">
                             <input is="emby-input" type="number" id="numLlmMaxConcurrent"
-                                   label="Tâches LLM simultanées max"
+                                   label="Tâches d'IA simultanées max"
                                    data-i18n-label="cfg.llmconcurrent.label"
                                    min="1" max="4" />
                             <div class="fieldDescription" data-i18n-html="cfg.llmconcurrent.desc">
-                                Nombre maximal de tâches planifiées LLM tournant en même temps.
+                                Nombre maximal de tâches planifiées d'IA tournant en même temps.
                                 Défaut 1 : les tâches en trop attendent leur tour.
                             </div>
                         </div>
@@ -710,11 +709,11 @@
                                    label="URL publique Emby"
                                    data-i18n-label="cfg.embyurl.label"
                                    placeholder="http://localhost:8096" />
-                            <div class="fieldDescription" data-i18n-html="cfg.embyurl.desc">URL d'accès à Emby (ex. http://localhost:8096), utilisée pour construire les liens d'images transmis au LLM.</div>
+                            <div class="fieldDescription" data-i18n-html="cfg.embyurl.desc">URL d'accès à Emby (ex. http://localhost:8096), utilisée pour construire les liens d'images transmis à l'IA.</div>
                         </div>
 
                         <div class="selectContainer" style="max-width:420px;margin-top:0.4em;">
-                            <select is="emby-select" id="selResponseLanguage" label="Langue de réponse du LLM" data-i18n-label="cfg.relang.label">
+                            <select is="emby-select" id="selResponseLanguage" label="Langue de réponse de l'IA" data-i18n-label="cfg.relang.label">
                                 <option value="" data-i18n="cfg.relang.auto">Auto (langue de l'interface — défaut)</option>
                                 <option value="Français">Français</option>
                                 <option value="English">English</option>
@@ -726,7 +725,7 @@
                             <div class="fieldDescription" data-i18n-html="cfg.relang.desc">
                                 Choisissez la langue pour les recommandations, le rapport d'audit, les
                                 cartes .strm et les synopsis TMDB. L'extension privilégie votre langue de
-                                choix, puis l'anglais, et enfin une traduction par le LLM si nécessaire.
+                                choix, puis l'anglais, et enfin une traduction par l'IA si nécessaire.
                                 Le réglage « Auto » suit la langue de votre interface Emby. Les titres
                                 de films et de séries, les noms de chaînes et les champs techniques
                                 restent inchangés pour garantir leur exactitude.
@@ -794,18 +793,18 @@
                                        label="Plafond séries (par appel)"
                                        data-i18n-label="cfg.maxseries.label"
                                        min="5" max="200" />
-                                <div class="fieldDescription" data-i18n-html="cfg.maxseries.desc">Nombre maximum de séries soumises au LLM (après pré-tri). Défaut 40.</div>
+                                <div class="fieldDescription" data-i18n-html="cfg.maxseries.desc">Nombre maximum de séries soumises à l'IA (après pré-tri). Défaut 40.</div>
                             </div>
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numMaxMovieBatch"
                                        label="Plafond films (par appel)"
                                        data-i18n-label="cfg.maxmovies.label"
                                        min="5" max="200" />
-                                <div class="fieldDescription" data-i18n-html="cfg.maxmovies.desc">Nombre maximum de films soumis au LLM (après pré-tri). Défaut 30.</div>
+                                <div class="fieldDescription" data-i18n-html="cfg.maxmovies.desc">Nombre maximum de films soumis à l'IA (après pré-tri). Défaut 30.</div>
                             </div>
                         </div>
                         <div class="zoneSub" data-i18n="cfg.gtx.h">Traduction des genres (IA)</div>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.gtx.desc">L'extension repère les genres du guide TV qui ne sont pas encore traduits et suggère des équivalents basés sur votre liste de genres. Si un genre est totalement nouveau, le LLM peut vous proposer de le créer et de l'ajouter à votre liste en un clic. Vous gardez le contrôle total en validant chaque proposition. Ces changements sont appliqués immédiatement aux recommandations, mais un redémarrage du serveur est requis pour mettre à jour l'ensemble du système GenreCleaner.</div>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.gtx.desc">L'extension repère les genres du guide TV qui ne sont pas encore traduits et suggère des équivalents basés sur votre liste de genres. Si un genre est totalement nouveau, l'IA peut vous proposer de le créer et de l'ajouter à votre liste en un clic. Vous gardez le contrôle total en validant chaque proposition. Ces changements sont appliqués immédiatement aux recommandations, mais un redémarrage du serveur est requis pour mettre à jour l'ensemble du système GenreCleaner.</div>
                         <div class="inputContainer">
                             <button is="emby-button" type="button" class="raised block" id="btnGenreAnalyze" data-i18n="cfg.gtx.analyze">
                                 Analyser les genres non traduits
@@ -824,7 +823,7 @@
 
                         <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.apikeys.h">Services d'information (films, séries, web)</h3>
                         <div class="zoneBody zone-svc">
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.apikeys.desc">Clés des services web auxquels l'extension peut faire appel. Un champ vide désactive le service correspondant : le LLM ne le voit plus.</div>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.apikeys.desc">Clés des services web auxquels l'extension peut faire appel. Un champ vide désactive le service correspondant : l'IA ne le voit plus.</div>
 
                         <div class="inputContainer">
                             <input is="emby-input" type="password" id="txtTmdbApiKey"
@@ -848,7 +847,7 @@
                                    label="Langue TMDB"
                                    data-i18n-label="cfg.tmdblang.label"
                                    placeholder="fr-FR" />
-                            <div class="fieldDescription" data-i18n-html="cfg.tmdblang.desc">Ne sert que si « Langue de réponse du LLM » est sur Auto : langue utilisée pour interroger TMDB (ex. fr-FR, en-US). Quand une langue de réponse est choisie, c'est elle qui pilote TMDB.</div>
+                            <div class="fieldDescription" data-i18n-html="cfg.tmdblang.desc">Ne sert que si « Langue de réponse de l'IA » est sur Auto : langue utilisée pour interroger TMDB (ex. fr-FR, en-US). Quand une langue de réponse est choisie, c'est elle qui pilote TMDB.</div>
                         </div>
 
                         <div class="inputContainer">
@@ -961,7 +960,7 @@
                                     data-i18n="cfg.reset" data-i18n-title="cfg.reset.title" title="Réinitialiser">
                                 Réinitialiser
                             </button>
-                            <div class="fieldDescription" data-i18n-html="cfg.rag.desc">Instructions envoyées au LLM au début de chaque appel.</div>
+                            <div class="fieldDescription" data-i18n-html="cfg.rag.desc">Instructions envoyées à l'IA au début de chaque appel.</div>
                         </div>
 
                         <div class="inputContainer">
@@ -983,7 +982,7 @@
                                 restreint, heure locale du serveur) : « MM HH * * * » = tous les jours,
                                 « MM HH * * D » = chaque semaine le jour D (D : 0=dimanche…6=samedi),
                                 « 0 */N * * * » = toutes les N heures. Le texte
-                                après le « | » est envoyé au LLM pour le run séries (premières
+                                après le « | » est envoyé à l'IA pour le run séries (premières
                                 S01E01 et nouvelles saisons). La tâche est aussi déclenchable
                                 manuellement dans « Tâches planifiées ».
                             </div>
@@ -1002,7 +1001,7 @@
                                 Réinitialiser
                             </button>
                             <div class="fieldDescription" data-i18n-html="cfg.sched.movies.desc">
-                                Prompt envoyé au LLM pour le run films (films à venir absents de
+                                Prompt envoyé à l'IA pour le run films (films à venir absents de
                                 la bibliothèque). Pas de planification ici : elle vient du champ
                                 Séries. Le run films est fusionné avec les séries sur la page
                                 Recommandations. Vide = pas de run films (séries seulement).
@@ -1017,8 +1016,7 @@
                                       data-i18n-ph="cfg.dropped.ph"
                                       placeholder="Star Trek&#10;Castle&#10;Un titre par ligne"></textarea>
                             <div class="fieldDescription" data-i18n-html="cfg.dropped.desc">
-                                Titres jamais recommandés : la tâche les retire de la liste envoyée
-                                au LLM. Un titre par ligne. Le bouton « Oublier » de la page
+                                Titres jamais recommandés : la tâche les retire de la liste envoyée à l'IA. Un titre par ligne. Le bouton « Oublier » de la page
                                 Recommandations y ajoute aussi des titres.
                             </div>
                         </div>
@@ -1035,12 +1033,12 @@
                         </div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.desc">
                             Normal : bilans, avertissements et erreurs. Détaillé (Debug) : ajoute les
-                            détails de décision. Très détaillé (Trace) : écrit aussi les prompts et réponses complets du LLM et le
+                            détails de décision. Très détaillé (Trace) : écrit aussi les prompts et réponses complets de l'IA et le
                             détail de chaque élément traité (journal volumineux, contenu sensible) — à
                             activer ponctuellement.
                         </div>
                         <div class="selectContainer">
-                            <select is="emby-select" id="selLogLevelLlm" label="Surcharge — agent LLM" data-i18n-label="cfg.log.llm">
+                            <select is="emby-select" id="selLogLevelLlm" label="Surcharge — assistant IA" data-i18n-label="cfg.log.llm">
                                 <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
                                 <option value="normal" data-i18n="cfg.log.normal">Normal</option>
                                 <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
@@ -1064,7 +1062,7 @@
                             </select>
                         </div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.domains.desc">
-                            Les surcharges permettent, par exemple, de garder les prompts du LLM en « Très détaillé »
+                            Les surcharges permettent, par exemple, de garder les prompts de l'IA en « Très détaillé »
                             tout en laissant le reste en Normal.
                         </div>
                         </div>
@@ -1208,7 +1206,7 @@
                                 Réinitialiser
                             </button>
                             <div class="fieldDescription" data-i18n-html="cfg.tonight.prompt.desc">
-                                Gabarit du prompt envoyé au LLM. Le profil de goût de l'usager (historique
+                                Gabarit du prompt envoyé à l'IA. Le profil de goût de l'usager (historique
                                 récent) y est injecté à l'exécution.
                             </div>
                         </div>
@@ -1218,7 +1216,7 @@
                                        label="Plafond de programmes (par appel)"
                                        data-i18n-label="cfg.tonight.batch"
                                        min="1" max="50" />
-                                <div class="fieldDescription" data-i18n-html="cfg.tonight.batch.desc">Nombre maximal de programmes de la soirée soumis au LLM (après pré-tri par pertinence). Défaut 10.</div>
+                                <div class="fieldDescription" data-i18n-html="cfg.tonight.batch.desc">Nombre maximal de programmes de la soirée soumis à l'IA (après pré-tri par pertinence). Défaut 10.</div>
                             </div>
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numTonightCache"
@@ -1404,7 +1402,7 @@
                             Chaque recommandation (« À regarder ce soir », tâche d'enregistrement) et chaque
                             rejet (« Oublier ») est journalisé. Une fois par semaine (dimanche 4 h), une
                             tâche d'analyse rapproche ce journal de ce que l'usager a réellement regardé
-                            et fait produire au LLM une directive concise (ce qui a plu, ce qui a été
+                            et fait produire à l'IA une directive concise (ce qui a plu, ce qui a été
                             ignoré, ce qui a manqué), réinjectée dans les prompts des exécutions suivantes
                             — les recommandations s'améliorent d'elles-mêmes au fil des semaines.
                             Sans directive, les prompts sont inchangés.
@@ -1430,7 +1428,7 @@
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.memory.h">Mémoire réflexive (expérimental)</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.memory.desc">
-                            Les données qui alimentent la réflexion du LLM sur lui-même : chaque
+                            Les données qui alimentent la réflexion de l'IA sur elle-même : chaque
                             recommandation émise avec sa raison, la liste des candidats soumis à
                             chaque exécution, et chaque lecture terminée avec le pourcentage
                             visionné. Trois fichiers JSON locaux (rétention 30 jours, volume
@@ -1473,9 +1471,8 @@
                             <span class="checkboxLabel" data-i18n="cfg.memory.card.flag">Activer la fiche mémoire de l'IA (révision hebdomadaire)</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.memory.card.desc">
-                            Tâche hebdomadaire (dimanche 4 h 40) : le LLM réécrit lui-même sa fiche
-                            mémoire (~250 mots) à partir des événements de la semaine — ce qu'il sait
-                            de l'usager, ses réussites, ses échecs et ses stratégies. Quatre versions
+                            Tâche hebdomadaire (dimanche 4 h 40) : l'IA réécrit elle-même sa fiche
+                            mémoire (~250 mots) à partir des événements de la semaine — ce qu'elle sait de l'usager, ses réussites, ses échecs et ses stratégies. Quatre versions
                             sont conservées. La fiche est réinjectée dans les prompts (recommandations,
                             enregistrement, chat) et remplace la directive de la boucle de
                             rétroaction. En cas d'échec, la fiche précédente est conservée.
@@ -1484,7 +1481,7 @@
                             <div class="zoneSub" data-i18n="cfg.memory.cardview.h">Fiche mémoire actuelle</div>
                             <div class="fieldDescription" style="margin-bottom:0.6em;" data-i18n-html="cfg.memory.cardview.desc">
                                 Lecture et édition admin : vous pouvez corriger la fiche à la main
-                                (le LLM la réécrira la semaine suivante à partir de votre version).
+                                (l'IA la réécrira la semaine suivante à partir de votre version).
                                 Version 0 = pas encore rédigée (la première révision a besoin
                                 d'une semaine de données).
                             </div>
@@ -1606,7 +1603,7 @@
                             Passe quotidienne (4 h) qui repère les enregistrements non identifiés
                             (sans id IMDb/TMDB — souvent des titres québécois absents de TMDB/TVDB)
                             et tente de les résoudre en trois étapes : nettoyage du titre et recherche
-                            multilingue (S1), id IMDb proposé par le LLM puis validé via TMDB (S2),
+                            multilingue (S1), id IMDb proposé par l'IA puis validé via TMDB (S2),
                             recherche web SearXNG (S3). L'id, les métadonnées et l'affiche sont
                             écrits en verrouillant le titre du guide (jamais écrasé). Les irrésolus
                             sont marqués pour revue. Modifie des enregistrements.
@@ -1671,7 +1668,7 @@
                             chaque recherche : candidats TMDB triés — titre
                             exact d'abord, année concordante ensuite — fiches
                             pont MCC pour les titres de distribution
-                            québécois, et une proposition du LLM corroborée
+                            québécois, et une proposition de l'IA corroborée
                             sur TMDB uniquement quand aucun titre exact
                             n'émerge. Le fournisseur ne pose rien : la fiche
                             choisie est appliquée par le geste standard
@@ -1688,7 +1685,7 @@
                             <span class="checkboxLabel" data-i18n="cfg.aisearch.flag">Proposer des candidats IA dans le dialogue « Identifier » d'Emby</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.aisearch.flag.desc">
-                            Active la recherche-liste TMDB + le renfort LLM
+                            Active la recherche-liste TMDB + le renfort de l'IA
                             dans le dialogue « Identifier » (budget 25 s,
                             renfort seulement si aucun titre exact TMDB ;
                             mise en cache 24 h par titre). Non destructif :
@@ -1892,7 +1889,7 @@
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.audit.h">Audit santé du serveur</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.audit.desc">
-                            Un agent LLM inspecte le serveur (sessions, tâches planifiées, transcodage,
+                            Un assistant IA inspecte le serveur (sessions, tâches planifiées, transcodage,
                             disques, journaux) et rédige un rapport de santé : constats classés par gravité,
                             actions recommandées. Le dernier rapport est sauvegardé et réaffiché à
                             l'ouverture de la page. Réservé aux administrateurs.
@@ -2008,7 +2005,7 @@
                         <div class="zoneBody zone-teal">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.i18n.desc">
                             Ajoute ou entretient une langue d'interface de l'extension (pages de configuration,
-                            messages serveur, app compagnon) avec le LLM configuré ici. La génération passe
+                            messages serveur, app compagnon) avec l'IA configurée ici. La génération passe
                             par des lots validés (placeholders {n} et balises HTML préservés, valeurs
                             identiques à l'anglais rejetées), puis écrit le fichier LLM_AI_i18n.json dans
                             le dossier de configuration de l'extension. L'atelier manuel décrit dans le README
@@ -2082,12 +2079,12 @@
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.memory.desc">
                             Chaque conversation est conservée (« chat_memory.json »).
-                            Au retour de l'usager, un appel LLM condense la session précédente
+                            Au retour de l'usager, un appel à l'IA condense la session précédente
                             en note de continuité (goûts exprimés, faits, fil ouvert) ; les
                             signaux de goût partent dans « decisions.json » et la fiche
                             mémoire hebdomadaire les intègre. La page chat affiche un bouton
                             « Reprendre » ; le résumé et les derniers échanges sont injectés dans
-                            le prompt. En cas d'échec LLM, la conversation suivante continue
+                            le prompt. En cas d'échec de l'IA, la conversation suivante continue
                             sans mémoire.
                         </div>
                         </div>
@@ -2132,8 +2129,7 @@
                             Le chat peut lire les cinq prompts de la configuration et proposer
                             leur réécriture. L'écriture se fait en deux temps : la proposition
                             attend le clic « Approuver » de l'admin sur la page chat
-                            (expiration 10 min, une par conversation) — le LLM n'a aucun
-                            chemin d'écriture direct. Les modes d'édition du menu déroulant
+                            (expiration 10 min, une par conversation) — l'IA n'a aucun chemin d'écriture direct. Les modes d'édition du menu déroulant
                             de la page chat restent disponibles sans cette case.
                         </div>
                         </div>
@@ -2190,7 +2186,7 @@
                                        data-i18n-label="cfg.extchat.perMinute"
                                        min="0" max="60" />
                                 <div class="fieldDescription" data-i18n-html="cfg.extchat.perMinute.desc">
-                                    Nombre maximal de messages par usager et par minute (fenêtre glissante) — chaque message déclenche un appel LLM. 0 = illimité. Défaut 5.
+                                    Nombre maximal de messages par usager et par minute (fenêtre glissante) — chaque message déclenche un appel à l'IA. 0 = illimité. Défaut 5.
                                 </div>
                             </div>
                             <div style="flex:0 0 auto;max-width:420px;">
@@ -2214,7 +2210,7 @@
                         <div class="fieldDescription" data-i18n-html="cfg.extchat.rec.desc">
                             Une demande d'enregistrement ne s'exécute jamais du premier coup :
                             elle est mise en réserve et un code à 4 chiffres s'affiche à
-                            l'écran de l'app (le LLM ne le voit jamais) ; l'usager donne
+                            l'écran de l'app (l'IA ne le voit jamais) ; l'usager donne
                             ensuite ce code dans son message, et seul le code exact crée le
                             timer. 3 codes erronés = outil verrouillé 15 min pour l'usager ;
                             le quota journalier ne compte que les enregistrements réellement
@@ -2250,7 +2246,7 @@
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.libreview.h">Gestion bibliothèque (évaluation IA des suppressions)</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.libreview.desc">
-                            Le LLM évalue la bibliothèque (films vus, films jamais vus, séries partiellement vues)
+                            L'IA évalue la bibliothèque (films vus, films jamais vus, séries partiellement vues)
                             et classe CHAQUE candidat en trois sections — ❌ à supprimer, ⚠️ peut être supprimé,
                             ✅ à conserver — affichées ci-dessous groupées par section.
                             <b>Le plugin ne supprime jamais lui-même</b> : « Effacer » délègue la suppression à Emby
@@ -2264,7 +2260,7 @@
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.libreview.enabled.desc">
                             Active la tâche planifiée (planification en tête du premier prompt ci-dessous, ex.
                             « 10 5 * * 0 ») et le bouton « Lancer l'évaluation » de cette page. Désactivée
-                            par défaut (consomme des appels LLM).
+                            par défaut (consomme des appels à l'IA).
                         </div>
 
                         <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.libreview.prm.h">Instructions de l'IA</h3>
@@ -2309,7 +2305,7 @@
                                    data-i18n-ph="cfg.libreview.brief.ph"
                                    placeholder="ex. focus sur les doublons cette semaine" />
                             <div class="fieldDescription" data-i18n-html="cfg.libreview.brief.desc">
-                                Consigne libre passée au LLM à chaque run planifié (vide = aucune). Le lancement manuel
+                                Consigne libre passée à l'IA à chaque run planifié (vide = aucune). Le lancement manuel
                                 ci-dessous peut passer sa propre consigne.
                             </div>
                         </div>
@@ -2379,7 +2375,7 @@
                             </div>
                         </div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.libreview.maxbatch.desc">
-                            Plafond de candidats (films, puis séries séparément) envoyés au LLM par run — protège le
+                            Plafond de candidats (films, puis séries séparément) envoyés à l'IA par run — protège le
                             contexte du modèle. Défaut 60.
                         </div>
                         <div style="margin:0.8em 0;">
@@ -2535,7 +2531,7 @@
                         <select is="emby-select" id="selChatContext" data-i18n-label="chat.context" aria-label="Mode de conversation">
                             <option value="" data-i18n="chat.context.none">Aucun (assistant général)</option>
                         </select>
-                        <select is="emby-select" id="selChatBackend" data-i18n-label="chat.backend" aria-label="LLM utilisé">
+                        <select is="emby-select" id="selChatBackend" data-i18n-label="chat.backend" aria-label="IA utilisée">
                             <option value="" data-i18n="chat.backend.default">Défaut (ordre de la configuration)</option>
                         </select>
                     </div>

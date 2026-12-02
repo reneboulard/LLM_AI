@@ -59,6 +59,9 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   Les onglets « Audit » (activation et permissions, instructions, lancement) et « Bibliothèque »
   (instructions de l'IA, ce que l'IA évalue, lancement et rapport) suivent le même principe.
   Cinq libellés sont plus clairs, par exemple « Activer l'audit de santé du serveur ».
+- **Textes de la page de configuration sans jargon.** Dans la version française, « LLM » est
+  remplacé par « IA » ou par « serveur d'IA » dans les libellés et les descriptions (par
+  exemple « Langue de réponse de l'IA », « + Ajouter un serveur d'IA »).
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -111,6 +114,8 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   The "Audit" tab (activation and permissions, instructions, run) and the "Library" tab (AI
   instructions, what the AI evaluates, run and report) follow the same principle. Five labels
   are clearer, for example "Enable the server health audit".
+- **Configuration page texts without jargon.** In the French version, "LLM" is replaced by "IA"
+  (AI) or "serveur d'IA" (AI server) in the labels and descriptions. The English text is unchanged.
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between
