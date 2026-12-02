@@ -36,6 +36,10 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   serveurs et clés de l'IA (jaune), services d'information (vert), instructions de l'IA et
   tâches planifiées (mauve) et journal du plugin (bleu). Les clés Ollama et Gemini se trouvent
   maintenant avec les serveurs.
+  L'onglet « Guide TV » est découpé de la même façon : ce que l'IA analyse (vert, avec la
+  traduction des genres), enregistrements automatiques (orange), affichage et alertes (rose,
+  où la notification de fin de tâche rejoint les badges et les popups) et apprentissage de
+  l'IA (mauve).
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -66,6 +70,9 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   "AI & services" tab is split into four colored areas: AI servers and keys (yellow),
   information services (green), AI instructions and scheduled tasks (purple) and plugin log
   (blue). The Ollama and Gemini keys now sit with the servers.
+  The "TV guide" tab is split the same way: what the AI analyzes (green, with the genre
+  translation), automatic recordings (orange), display and alerts (pink, where the end-of-task
+  notification joins the badges and popups) and AI learning (purple).
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between

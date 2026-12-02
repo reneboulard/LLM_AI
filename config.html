@@ -286,6 +286,15 @@
             .LLMAIConfigPage .zone-svc    { --zone-bg: #e8f5e9; --zone-accent: #43a047; }
             .LLMAIConfigPage .zone-prompt { --zone-bg: #f3e8fd; --zone-accent: #8e44ad; }
             .LLMAIConfigPage .zone-log    { --zone-bg: #e3f2fd; --zone-accent: #1e88e5; }
+            .LLMAIConfigPage .zone-rec    { --zone-bg: #fff3e0; --zone-accent: #fb8c00; }
+            .LLMAIConfigPage .zone-ui     { --zone-bg: #fce4ec; --zone-accent: #d81b60; }
+            /* Sous-titre à l'intérieur d'une zone (un h3 découperait les onglets). */
+            .LLMAIConfigPage .zoneSub {
+                margin: 1.2em 0 0.4em;
+                padding-top: 0.7em;
+                border-top: 1px dashed var(--zone-accent);
+                font-weight: 600;
+            }
             @keyframes llmaiFadeIn {
                 from { opacity: 0; transform: translateY(4px); }
                 to { opacity: 1; transform: none; }
@@ -739,7 +748,8 @@
                         </div>
                         </div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.filters.h">Filtres de l'analyse du guide TV (tâche recommandations)</h3>
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.filters.h">Ce que l'IA analyse</h3>
+                        <div class="zoneBody zone-svc">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.filters.desc">
                             Ces filtres définissent les programmes du guide TV qui seront analysés pour vos
                             recommandations. Pour les chaînes et les genres, cochez ceux que vous souhaitez
@@ -748,7 +758,6 @@
                             aux films et séries. Si elles restent décochées, seuls ces derniers seront pris
                             en compte.
                         </div>
-
                         <div class="inputContainer">
                             <label style="display:block;font-weight:600;margin-bottom:0.3em;" data-i18n="cfg.channels.label">Chaînes</label>
                             <input is="emby-input" type="text" id="wlChannelsFilter"
@@ -761,7 +770,6 @@
                             </div>
                             <div class="fieldDescription" data-i18n-html="cfg.channels.desc">Chaînes à garder. Vide = toutes les chaînes.</div>
                         </div>
-
                         <div class="inputContainer">
                             <label style="display:block;font-weight:600;margin-bottom:0.3em;" data-i18n="cfg.genres.label">Genres</label>
                             <div id="wlGenres" class="wlBox">
@@ -769,19 +777,16 @@
                             </div>
                             <div class="fieldDescription" data-i18n-html="cfg.genres.desc">Genres du guide TV (collectés depuis les programmes à venir) à garder. Vide = tous les genres.</div>
                         </div>
-
                         <div class="inputContainer">
                             <label style="display:block;font-weight:600;margin-bottom:0.3em;" data-i18n="cfg.flags.series">Types de programmes à ajouter — Séries</label>
                             <div id="wlSeriesFlags" class="wlBox"></div>
                             <div class="fieldDescription" data-i18n-html="cfg.flags.series.desc">Par défaut, les programmes du guide TV marqués Enfants, Infos ou Sports sont ignorés. Cochez une catégorie pour l'inclure dans l'analyse des séries.</div>
                         </div>
-
                         <div class="inputContainer">
                             <label style="display:block;font-weight:600;margin-bottom:0.3em;" data-i18n="cfg.flags.movies">Types de programmes à ajouter — Films</label>
                             <div id="wlMovieFlags" class="wlBox"></div>
                             <div class="fieldDescription" data-i18n-html="cfg.flags.movies.desc">Par défaut, les programmes du guide TV marqués Enfants, Infos ou Sports sont ignorés. Cochez une catégorie pour l'inclure dans l'analyse des films.</div>
                         </div>
-
                         <div class="inputContainer" style="display:flex;gap:1.5em;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numMaxSeriesBatch"
@@ -798,20 +803,7 @@
                                 <div class="fieldDescription" data-i18n-html="cfg.maxmovies.desc">Nombre maximum de films soumis au LLM (après pré-tri). Défaut 30.</div>
                             </div>
                         </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkNotifyRecommendations" />
-                            <span class="checkboxLabel" data-i18n="cfg.notifyrecos.flag">Notification « N nouvelles recommandations » à la fin de la tâche</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.notifyrecos.desc">
-                            À la fin de chaque exécution réussie de la tâche recommandations, tous les usagers
-                            reçoivent une notification persistante. C'est la seule notification « générale » du plugin :
-                            Emby ne peut pas la filtrer par usager côté livraison (tout-ou-rien par usager),
-                            la granularité vit donc ici. Décochez pour la couper pour tout le monde — la notification
-                            d'échec (admins) reste inconditionnelle.
-                        </div>
-
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.gtx.h">Traduction des genres (IA)</h3>
+                        <div class="zoneSub" data-i18n="cfg.gtx.h">Traduction des genres (IA)</div>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.gtx.desc">L'extension repère les genres du guide TV qui ne sont pas encore traduits et suggère des équivalents basés sur votre liste de genres. Si un genre est totalement nouveau, le LLM peut vous proposer de le créer et de l'ajouter à votre liste en un clic. Vous gardez le contrôle total en validant chaque proposition. Ces changements sont appliqués immédiatement aux recommandations, mais un redémarrage du serveur est requis pour mettre à jour l'ensemble du système GenreCleaner.</div>
                         <div class="inputContainer">
                             <button is="emby-button" type="button" class="raised block" id="btnGenreAnalyze" data-i18n="cfg.gtx.analyze">
@@ -826,6 +818,7 @@
                                 Appliquer les traductions sélectionnées
                             </button>
                             <div id="genreApplyResult" class="fieldDescription" style="display:none;"></div>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.apikeys.h">Services d'information (films, séries, web)</h3>
@@ -1277,7 +1270,128 @@
                             </div>
                         </div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.feedback.h">Boucle de rétroaction des recommandations</h3>
+                        <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.autorec.h">Enregistrements automatiques</h3>
+                        <div class="zoneBody zone-rec">
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.autoprog.desc">
+                            Les clients natifs Android / Android TV n'affichent pas les pages HTML
+                            de l'extension : les recommandations n'y sont donc pas visibles.
+                            L'auto-programmation crée les timers d'enregistrement Emby des
+                            recommandations — elles ressortent dans le guide natif (badge
+                            d'enregistrement) sur tous les clients.
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkAutoProgram" />
+                            <span class="checkboxLabel" data-i18n="cfg.autoprog.flag">Auto-programmer les recommandations (créer les timers d'enregistrement)</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.autoprog.flag.desc">
+                            Si cochée, après chaque exécution (tâche planifiée et login), les
+                            recommandations à enregistrer sont programmées : programmes à venir
+                            du guide TV, non déjà possédés, non déjà programmés, hors titres à
+                            exclure — SeriesTimer pour une série, timer unique pour un film.
+                            Aucune programmation tant que la case est décochée. L'usager peut
+                            annuler un timer indésirable directement dans Emby.
+                        </div>
+                        <div style="display:flex;gap:1.2em;flex-wrap:wrap;align-items:flex-start;margin:0.6em 0;">
+                            <div style="flex:0 0 auto;max-width:420px;">
+                                <input is="emby-input" type="number" id="numRecordingDiskThresholdGb"
+                                       label="Seuil disque enregistrements (Go)"
+                                       data-i18n-label="cfg.diskgate.threshold"
+                                       min="0" max="2000" />
+                                <div class="fieldDescription" data-i18n-html="cfg.diskgate.threshold.desc">Espace libre minimum sur le disque des enregistrements. En dessous, aucun nouveau timer n'est créé (les timers existants continuent). 0 = désactivé. Défaut 25.</div>
+                            </div>
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkRecordingTaggingEnabled" />
+                            <span class="checkboxLabel" data-i18n="cfg.diskgate.tag.flag">Suggérer à supprimer les enregistrements visionnés quand le seuil disque est franchi (étiquette « AI Delete »)</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.diskgate.tag.desc">
+                            Quand l'espace libre passe sous le seuil, les enregistrements déjà
+                            visionnés reçoivent l'étiquette « AI Delete », du plus ancien au plus
+                            récent, jusqu'à ce que leur suppression ramène le disque au-dessus du
+                            seuil (avec marge). Pure suggestion — l'extension ne supprime jamais
+                            rien : filtrez la bibliothèque des enregistrements par cette étiquette
+                            (filtre « Étiquettes »), sélectionnez puis supprimez. Chaque passe
+                            retire d'abord les étiquettes précédentes (si vous avez libéré de
+                            l'espace, tout disparaît). Les enregistrements non visionnés ne sont
+                            jamais étiquetés.
+                        </div>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-ui" data-i18n="cfg.display.h">Affichage et alertes</h3>
+                        <div class="zoneBody zone-ui">
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.display.desc">
+                            Le popup au login signale ce soir ce que l'usager peut regarder
+                            (bibliothèque, enregistrements).
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkAiBadgeEnabled" />
+                            <span class="checkboxLabel" data-i18n="cfg.aibadge.flag">Badge « AI » sur l'image des suggestions à enregistrer (guide natif)</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.aibadge.desc">
+                            Pastille verte avec icône étincelle (sans texte, multilingue) en haut
+                            à droite de l'image des programmes suggérés — visible dans le guide
+                            natif, sur tous les clients. Non destructif : le badge est ajouté
+                            quand l'image est servie, l'image stockée n'est jamais modifiée
+                            (l'enregistrement importé garde son image d'origine et le badge
+                            disparaît une fois l'émission enregistrée). Chaque exécution remplace
+                            la sélection badgée ; les diffusions passées s'auto-expirent.
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkAiOwnedBadgeEnabled" />
+                            <span class="checkboxLabel" data-i18n="cfg.ownedbadge.flag">Badge jaune « déjà possédé » sur l'image des émissions de la bibliothèque (guide natif)</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.ownedbadge.desc">
+                            Pastille jaune (sans icône) sur l'image des programmes du guide dont
+                            la série ou le film figure déjà dans la bibliothèque — le
+                            rapprochement se fait par nom (articles FR/EN et casse ignorés).
+                            L'usager sait ainsi qu'il n'a pas intérêt à enregistrer. Même mécanisme
+                            non destructif que le badge « AI » : l'image stockée n'est jamais
+                            modifiée. NB : une nouvelle saison d'une série possédée porte aussi
+                            la pastille jaune (même nom de série).
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkLoginPopup" />
+                            <span class="checkboxLabel" data-i18n="cfg.loginpopup.flag">Popup au login (suggestions « à regarder ce soir »)</span>
+                        </label>
+                        <div class="inputContainer" style="margin-top:0.4em;">
+                            <input is="emby-input" type="number" id="numLoginPopupSeconds" style="max-width:200px;"
+                                   label="Durée d'affichage du popup (secondes)"
+                                   data-i18n-label="cfg.loginpopup.seconds"
+                                   min="2" max="60" />
+                            <div class="fieldDescription" data-i18n-html="cfg.loginpopup.desc">
+                                Indépendant de l'auto-programmation : le popup liste ce soir ce que l'usager peut
+                                regarder (enregistrements non visionnés, bibliothèque). Le message s'affiche
+                                sur le client qui se connecte ; si le client ne le supporte pas, une notification
+                                persistante prend le relais. La notification reste même si la session ferme
+                                avant la fin du calcul (~30 à 60 s).
+                            </div>
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkTonightRecordingToast" />
+                            <span class="checkboxLabel" data-i18n="cfg.rectoast.flag">Toast au début et à la complétion des enregistrements recommandés</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.rectoast.desc">
+                            Quand l'enregistrement d'un programme de vos recommandations « ce soir » démarre
+                            (il passe à l'antenne) puis quand il se complète, un toast le signale sur vos
+                            clients actifs et une notification persistante prend le relais. Seuls les
+                            programmes recommandés « live » sont appariés (résultat de moins de 48 h) ;
+                            aucune action sur vos timers ou votre bibliothèque.
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkNotifyRecommendations" />
+                            <span class="checkboxLabel" data-i18n="cfg.notifyrecos.flag">Notification « N nouvelles recommandations » à la fin de la tâche</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.notifyrecos.desc">
+                            À la fin de chaque exécution réussie de la tâche recommandations, tous les usagers
+                            reçoivent une notification persistante. C'est la seule notification « générale » du plugin :
+                            Emby ne peut pas la filtrer par usager côté livraison (tout-ou-rien par usager),
+                            la granularité vit donc ici. Décochez pour la couper pour tout le monde — la notification
+                            d'échec (admins) reste inconditionnelle.
+                        </div>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.feedback.h">Apprentissage de l'IA (boucle de rétroaction)</h3>
+                        <div class="zoneBody zone-prompt">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.feedback.desc">
                             Chaque recommandation (« À regarder ce soir », tâche d'enregistrement) et chaque
                             rejet (« Oublier ») est journalisé. Une fois par semaine (dimanche 4 h), une
@@ -1287,12 +1401,10 @@
                             — les recommandations s'améliorent d'elles-mêmes au fil des semaines.
                             Sans directive, les prompts sont inchangés.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkRecoFeedbackEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.feedback.flag">Activer la boucle de rétroaction (analyse hebdomadaire)</span>
                         </label>
-
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtPromptDirectives"
                                       label="Directives actives (par usager, JSON)"
@@ -1305,6 +1417,7 @@
                                 vider le champ (ou un « text ») retire la directive des prompts jusqu'à la
                                 prochaine analyse.
                             </div>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.memory.h">Mémoire réflexive (expérimental)</h3>
@@ -1372,113 +1485,6 @@
                                 <span data-i18n="cfg.memory.cardview.save">Enregistrer la fiche</span>
                             </button>
                             <span id="lblMemoryCardSaved" style="margin-left:0.8em;"></span>
-                        </div>
-
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.autoprog.h">Auto-programmation &amp; popup au login</h3>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.autoprog.desc">
-                            Les clients natifs Android / Android TV n'affichent pas les pages HTML
-                            de l'extension : les recommandations n'y sont donc pas visibles.
-                            L'auto-programmation crée les timers d'enregistrement Emby des
-                            recommandations — elles ressortent dans le guide natif (badge
-                            d'enregistrement) sur tous les clients. Le popup au login signale
-                            ce soir ce que l'usager peut regarder (bibliothèque, enregistrements).
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkAutoProgram" />
-                            <span class="checkboxLabel" data-i18n="cfg.autoprog.flag">Auto-programmer les recommandations (créer les timers d'enregistrement)</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.autoprog.flag.desc">
-                            Si cochée, après chaque exécution (tâche planifiée et login), les
-                            recommandations à enregistrer sont programmées : programmes à venir
-                            du guide TV, non déjà possédés, non déjà programmés, hors titres à
-                            exclure — SeriesTimer pour une série, timer unique pour un film.
-                            Aucune programmation tant que la case est décochée. L'usager peut
-                            annuler un timer indésirable directement dans Emby.
-                        </div>
-
-                        <div style="display:flex;gap:1.2em;flex-wrap:wrap;align-items:flex-start;margin:0.6em 0;">
-                            <div style="flex:0 0 auto;max-width:420px;">
-                                <input is="emby-input" type="number" id="numRecordingDiskThresholdGb"
-                                       label="Seuil disque enregistrements (Go)"
-                                       data-i18n-label="cfg.diskgate.threshold"
-                                       min="0" max="2000" />
-                                <div class="fieldDescription" data-i18n-html="cfg.diskgate.threshold.desc">Espace libre minimum sur le disque des enregistrements. En dessous, aucun nouveau timer n'est créé (les timers existants continuent). 0 = désactivé. Défaut 25.</div>
-                            </div>
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkRecordingTaggingEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.diskgate.tag.flag">Suggérer à supprimer les enregistrements visionnés quand le seuil disque est franchi (étiquette « AI Delete »)</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.diskgate.tag.desc">
-                            Quand l'espace libre passe sous le seuil, les enregistrements déjà
-                            visionnés reçoivent l'étiquette « AI Delete », du plus ancien au plus
-                            récent, jusqu'à ce que leur suppression ramène le disque au-dessus du
-                            seuil (avec marge). Pure suggestion — l'extension ne supprime jamais
-                            rien : filtrez la bibliothèque des enregistrements par cette étiquette
-                            (filtre « Étiquettes »), sélectionnez puis supprimez. Chaque passe
-                            retire d'abord les étiquettes précédentes (si vous avez libéré de
-                            l'espace, tout disparaît). Les enregistrements non visionnés ne sont
-                            jamais étiquetés.
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkAiBadgeEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.aibadge.flag">Badge « AI » sur l'image des suggestions à enregistrer (guide natif)</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.aibadge.desc">
-                            Pastille verte avec icône étincelle (sans texte, multilingue) en haut
-                            à droite de l'image des programmes suggérés — visible dans le guide
-                            natif, sur tous les clients. Non destructif : le badge est ajouté
-                            quand l'image est servie, l'image stockée n'est jamais modifiée
-                            (l'enregistrement importé garde son image d'origine et le badge
-                            disparaît une fois l'émission enregistrée). Chaque exécution remplace
-                            la sélection badgée ; les diffusions passées s'auto-expirent.
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkAiOwnedBadgeEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.ownedbadge.flag">Badge jaune « déjà possédé » sur l'image des émissions de la bibliothèque (guide natif)</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.ownedbadge.desc">
-                            Pastille jaune (sans icône) sur l'image des programmes du guide dont
-                            la série ou le film figure déjà dans la bibliothèque — le
-                            rapprochement se fait par nom (articles FR/EN et casse ignorés).
-                            L'usager sait ainsi qu'il n'a pas intérêt à enregistrer. Même mécanisme
-                            non destructif que le badge « AI » : l'image stockée n'est jamais
-                            modifiée. NB : une nouvelle saison d'une série possédée porte aussi
-                            la pastille jaune (même nom de série).
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkLoginPopup" />
-                            <span class="checkboxLabel" data-i18n="cfg.loginpopup.flag">Popup au login (suggestions « à regarder ce soir »)</span>
-                        </label>
-                        <div class="inputContainer" style="margin-top:0.4em;">
-                            <input is="emby-input" type="number" id="numLoginPopupSeconds" style="max-width:200px;"
-                                   label="Durée d'affichage du popup (secondes)"
-                                   data-i18n-label="cfg.loginpopup.seconds"
-                                   min="2" max="60" />
-                            <div class="fieldDescription" data-i18n-html="cfg.loginpopup.desc">
-                                Indépendant de l'auto-programmation : le popup liste ce soir ce que l'usager peut
-                                regarder (enregistrements non visionnés, bibliothèque). Le message s'affiche
-                                sur le client qui se connecte ; si le client ne le supporte pas, une notification
-                                persistante prend le relais. La notification reste même si la session ferme
-                                avant la fin du calcul (~30 à 60 s).
-                            </div>
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkTonightRecordingToast" />
-                            <span class="checkboxLabel" data-i18n="cfg.rectoast.flag">Toast au début et à la complétion des enregistrements recommandés</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.rectoast.desc">
-                            Quand l'enregistrement d'un programme de vos recommandations « ce soir » démarre
-                            (il passe à l'antenne) puis quand il se complète, un toast le signale sur vos
-                            clients actifs et une notification persistante prend le relais. Seuls les
-                            programmes recommandés « live » sont appariés (résultat de moins de 48 h) ;
-                            aucune action sur vos timers ou votre bibliothèque.
                         </div>
 
                         <h3 class="sectionTitle" id="secNotifications" style="margin-top:1.5em;" data-i18n="cfg.notifs.h">Notifications &amp; messages à l'écran</h3>
