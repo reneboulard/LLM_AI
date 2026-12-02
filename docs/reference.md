@@ -590,7 +590,7 @@ Le plugin filtre lui-même la verbosité de ses lignes `[LLM_AI]` : ce qui passe
 |---|---|
 | `normal` — Normal (défaut) | Bilans, backend retenu, avertissements, erreurs. |
 | `debug` — Détaillé (Debug) | Ajoute les détails de décision : filtres du guide TV (listes blanches, rejets avec échantillons), résultats d'outils tronqués. |
-| `trace` — Très détaillé (Trace) | Ajoute les textes bruts : prompts système et utilisateur, réponses complètes, résultats d'outils (jusqu'à 1 500 caractères), digest d'audit, et une ligne par élément traité par la tâche d'identification. Journal volumineux et contenu sensible : usage ponctuel. |
+| `trace` — Très détaillé (Trace) | Ajoute les textes bruts : prompts système et utilisateur, réponses complètes, résultats d'outils (jusqu'à 1 500 caractères), digest d'audit, et, pour chaque élément traité par la tâche d'identification, l'état, la langue de recherche et l'ordre des synopsis. Journal volumineux et contenu sensible : usage ponctuel. |
 
 `LogLevel` fixe le niveau global ; `LogLevelLlm` (agent LLM), `LogLevelOrphan` (identification et audit des enregistrements) et `LogLevelEpg` (guide TV) le surchargent pour leur domaine (vide = hériter). Une valeur inconnue est ignorée (le niveau global s'applique). Tant que `LogLevel` est vide, l'ancienne case `DebugVerbose` à `true` équivaut à `trace` partout.
 

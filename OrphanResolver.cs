@@ -274,11 +274,12 @@ namespace LLM_AI
             // liste priorisée gouverne le synopsis (table translations, UNE lecture).
             string metaLang = ResolveItemMetaTmdb(item, truth, cfg, out var prio);
             string effTmdb = metaLang ?? userTmdb;
-            if (metaLang != null && !string.Equals(metaLang, userTmdb, StringComparison.OrdinalIgnoreCase))
-                _logger?.Info("[LLM_AI] OrphanIdentify : « {0} » — fiche recherchée en {1} (langue du contenu), langue usager {2}.",
+            // Écrites avant le test « déjà traité » : en Normal elles rempliraient le journal d'une ligne par item.
+            if (verbose && metaLang != null && !string.Equals(metaLang, userTmdb, StringComparison.OrdinalIgnoreCase))
+                _logger?.Info("[LLM_AI] [TRACE] OrphanIdentify : « {0} » — fiche recherchée en {1} (langue du contenu), langue usager {2}.",
                     ResolveEpgTitle(item, truth, deferredTruth) ?? itemName, metaLang, userTmdb);
-            if (prio != null)
-                _logger?.Info("[LLM_AI] OrphanIdentify : « {0} » — priorité synopsis TMDB active : {1} (contenu en tête de famille, dernier rang = repli).",
+            if (verbose && prio != null)
+                _logger?.Info("[LLM_AI] [TRACE] OrphanIdentify : « {0} » — priorité synopsis TMDB active : {1} (contenu en tête de famille, dernier rang = repli).",
                     ResolveEpgTitle(item, truth, deferredTruth) ?? itemName, string.Join(", ", prio));
 
             // Audit des taggés « revenus avec ids » (opt-in OrphanAuditTaggedIds) : Emby peut

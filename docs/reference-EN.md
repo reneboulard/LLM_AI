@@ -572,7 +572,7 @@ The plugin filters the verbosity of its `[LLM_AI]` lines itself: whatever passes
 |---|---|
 | `normal` (default) | Summaries, selected backend, warnings, errors. |
 | `debug` | Adds decision details: TV-guide filters (whitelists, rejections with samples), truncated tool results. |
-| `trace` | Adds raw text: system and user prompts, full replies, tool results (up to 1,500 characters), the audit digest, and one line per item processed by the identification task. Large log and sensitive content: use temporarily. |
+| `trace` | Adds raw text: system and user prompts, full replies, tool results (up to 1,500 characters), the audit digest, and, for each item processed by the identification task, its status, search language and synopsis order. Large log and sensitive content: use temporarily. |
 
 `LogLevel` sets the global level; `LogLevelLlm` (LLM agent), `LogLevelOrphan` (recordings identification and audit) and `LogLevelEpg` (TV guide) override it for their domain (empty = inherit). An unknown value is ignored (the global level applies). While `LogLevel` is empty, the legacy `DebugVerbose` box set to `true` is equivalent to `trace` everywhere.
 

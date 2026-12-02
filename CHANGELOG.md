@@ -24,7 +24,9 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
 
 ### Modifié
 - **Journal plus léger par défaut.** Le détail ligne par ligne de la tâche d'identification
-  (une ligne par film ou série) n'est plus écrit qu'au niveau « Très détaillé ».
+  (trois lignes par film ou série : état, langue de recherche, ordre des synopsis) n'est
+  plus écrit qu'au niveau « Très détaillé ». Sur une grande bibliothèque, cela retire
+  l'essentiel de ce que le plugin écrivait chaque nuit.
 - **Échec d'un favori : message complet.** Quand un favori « À regarder ce soir » ne peut pas
   être enregistré, le journal indique maintenant le type et l'identifiant de l'élément ainsi
   que la cause complète.
@@ -47,8 +49,10 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   nothing changes for you.
 
 ### Changed
-- **Lighter log by default.** The line-by-line detail of the identification task (one line
-  per movie or series) is now written at the Trace level only.
+- **Lighter log by default.** The line-by-line detail of the identification task (three
+  lines per movie or series: status, search language, synopsis order) is now written at the
+  Trace level only. On a large library, this removes most of what the plugin used to write
+  every night.
 - **Failed favorite: full message.** When an "À regarder ce soir" favorite cannot be saved,
   the log now shows the item's type and identifier and the complete cause.
 
