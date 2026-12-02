@@ -10,39 +10,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [2.25.0] — 2026-11-27
+## [2.26.0] — 2026-12-02
+
+Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité de détails que le plugin y écrit.
 
 ### Ajouté
-- **Choix de l'IA dans le chat.** Le chat en direct propose un menu « IA utilisée pour
-  ce chat » : l'IA choisie est essayée en premier pour vos prochains messages, les
-  autres restent en réserve dans l'ordre de la configuration. Au rechargement de la
-  page, le menu revient à « Défaut » (ordre de la configuration).
-
-- **Serveurs compatibles OpenAI.** Dans « Serveurs LLM », le nouveau fournisseur
-  « Serveur compatible OpenAI » permet d'utiliser llama.cpp, LM Studio, vLLM ou tout
-  serveur du même type sur votre réseau, avec une clé facultative.
+- **Niveau du journal du plugin.** Sur la page de configuration, la case « Mode debug » est
+  remplacée par une liste « Niveau du journal du plugin » : Normal (bilans, avertissements
+  et erreurs), Debug (ajoute les détails de décision) ou Trace (écrit aussi les prompts et
+  réponses complets du LLM et le détail de chaque élément traité). Trois surcharges
+  permettent de régler séparément l'agent LLM, l'identification des enregistrements et le
+  guide TV. Une case « Mode debug » déjà cochée devient « Trace » : rien ne change pour vous.
 
 ### Modifié
-- **Constat « doublons » plus prudent.** Quand plusieurs dossiers partagent la même
-  fiche, l'assistant demande d'abord de vérifier qu'il s'agit bien de la même œuvre.
-  Si ce sont deux œuvres différentes (une série et sa dérivée, par exemple), il
-  recommande de réidentifier le dossier fautif au lieu de le supprimer ou de le
-  fusionner.
+- **Journal plus léger par défaut.** Le détail ligne par ligne de la tâche d'identification
+  (une ligne par film ou série) n'est plus écrit qu'au niveau Trace.
+- **Échec d'un favori : message complet.** Quand un favori « À regarder ce soir » ne peut pas
+  être enregistré, le journal indique maintenant le type et l'identifiant de l'élément ainsi
+  que la cause complète.
 
-## [2.25.0] — 2026-11-27
+### Corrigé
+- **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
+  virgules entre les éléments, elle est réparée sur place au lieu de redemander une réponse
+  au modèle : les recommandations arrivent plus vite.
+
+## [2.26.0] — 2026-12-02
+
+This release is about Emby's log: you now choose how much detail the plugin writes there.
 
 ### Added
-- **Choose the AI in the chat.** The live chat has an "AI used for this chat" menu:
-  the chosen AI is tried first for your next messages, the others stay as backups in
-  the configuration order. When the page is reloaded, the menu goes back to "Default"
-  (configuration order).
-
-- **OpenAI-compatible servers.** In "LLM servers", the new "OpenAI-compatible server"
-  provider lets you use llama.cpp, LM Studio, vLLM or any similar server on your
-  network, with an optional key.
+- **Plugin log level.** On the configuration page, the "Debug mode" checkbox is replaced by
+  a "Plugin log level" list: Normal (summaries, warnings and errors), Debug (adds decision
+  details) or Trace (also writes the full LLM prompts and responses and the detail of every
+  processed item). Three overrides let you set the LLM agent, the recordings identification
+  and the TV guide separately. A "Debug mode" box that was already checked becomes "Trace":
+  nothing changes for you.
 
 ### Changed
-- **More careful « duplicates » finding.** When several folders share the same
-  card, the assistant first asks you to check that they really are the same work.
-  If they are two different works (a series and its spin-off, for example), it
-  recommends re-identifying the faulty folder instead of deleting or merging it.
+- **Lighter log by default.** The line-by-line detail of the identification task (one line
+  per movie or series) is now written at the Trace level only.
+- **Failed favorite: full message.** When an "À regarder ce soir" favorite cannot be saved,
+  the log now shows the item's type and identifier and the complete cause.
+
+### Fixed
+- **AI replies repaired more often.** When the AI's final reply forgets commas between
+  items, it is repaired in place instead of asking the model again: recommendations
+  arrive faster.

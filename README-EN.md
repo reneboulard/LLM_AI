@@ -4,7 +4,7 @@
      "Full documentation" link on the plugin config page (config.html). -->
 # LLM_AI — Emby LLM recommendations plugin
 
-**Version:** 2.25.0 · **Compatible with:** Emby Server 4.9 and 4.10
+**Version:** 2.26.0 · **Compatible with:** Emby Server 4.9 and 4.10
 
 > Version française : voir [README.md](README.md).
 
@@ -299,7 +299,7 @@ First create a movie library pointing to an empty folder, then enter its name **
 as shown in the Emby dashboard.
 
 **I want to see what happened.**
-Emby's log (Dashboard → Logs) contains lines marked `[LLM_AI]`.
+Emby's log (Dashboard → Logs) contains lines marked `[LLM_AI]`. The amount of detail is set in the configuration ("Plugin log level": Normal, Debug or Trace); Trace also writes the full prompts, so keep it for tests.
 
 ---
 

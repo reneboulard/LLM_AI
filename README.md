@@ -5,7 +5,7 @@
      jour en cas de renommage). -->
 # LLM_AI — Plugin Emby de recommandations par LLM
 
-**Version :** 2.25.0 · **Compatible :** Emby Server 4.9 et 4.10
+**Version :** 2.26.0 · **Compatible :** Emby Server 4.9 et 4.10
 
 > English version: see [README-EN.md](README-EN.md).
 
@@ -315,7 +315,7 @@ Créez d'abord une bibliothèque de films pointant vers un dossier vide, puis sa
 nom **exactement** comme dans le tableau de bord d'Emby.
 
 **Je veux faire le point sur ce qui s'est passé.**
-Le journal d'Emby (Tableau de bord → Journaux) contient les lignes marquées `[LLM_AI]`.
+Le journal d'Emby (Tableau de bord → Journaux) contient les lignes marquées `[LLM_AI]`. La quantité de détails se règle dans la configuration (« Niveau du journal du plugin » : Normal, Debug ou Trace) ; Trace écrit aussi les prompts complets, à réserver aux essais.
 
 ---
 

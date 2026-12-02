@@ -580,7 +580,19 @@ dans le prompt — installée par défaut avec la directive de base localisée, 
 en un clic, voir [Aides de la page de configuration](#aides-de-la-page-de-configuration)),
 `ResponseLanguage` (langue de sortie du LLM — voir ci-dessous),
 `ScheduleTask` / `ScheduleTaskMovies` (cron de la tâche planifiée),
-`DebugVerbose`.
+`LogLevel` (`normal` / `debug` / `trace`, voir ci-dessous) avec les surcharges `LogLevelLlm`, `LogLevelOrphan` et `LogLevelEpg` (vide = hériter du niveau global) ; `DebugVerbose` est l'ancienne case, lue comme `trace` tant que `LogLevel` est vide.
+
+### Niveau du journal
+
+Le plugin filtre lui-même la verbosité de ses lignes `[LLM_AI]` : ce qui passe le filtre est écrit dans le journal d'Emby en `Info`, avec une étiquette `[DEBUG]` ou `[TRACE]` dans le texte. Le niveau Debug d'Emby n'a donc pas à être activé. Les avertissements et les erreurs sont toujours écrits, quel que soit le niveau.
+
+| Niveau | Contenu |
+|---|---|
+| `normal` (défaut) | Bilans, backend retenu, avertissements, erreurs. |
+| `debug` | Ajoute les détails de décision : filtres du guide TV (listes blanches, rejets avec échantillons), résultats d'outils tronqués. |
+| `trace` | Ajoute les textes bruts : prompts système et utilisateur, réponses complètes, résultats d'outils (jusqu'à 1 500 caractères), digest d'audit, et une ligne par élément traité par la tâche d'identification. Journal volumineux et contenu sensible : usage ponctuel. |
+
+`LogLevel` fixe le niveau global ; `LogLevelLlm` (agent LLM), `LogLevelOrphan` (identification et audit des enregistrements) et `LogLevelEpg` (guide TV) le surchargent pour leur domaine (vide = hériter). Une valeur inconnue est ignorée (le niveau global s'applique). Tant que `LogLevel` est vide, l'ancienne case `DebugVerbose` à `true` équivaut à `trace` partout.
 
 ### Langue de réponse du LLM
 
