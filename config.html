@@ -288,6 +288,7 @@
             .LLMAIConfigPage .zone-log    { --zone-bg: #e3f2fd; --zone-accent: #1e88e5; }
             .LLMAIConfigPage .zone-rec    { --zone-bg: #fff3e0; --zone-accent: #fb8c00; }
             .LLMAIConfigPage .zone-ui     { --zone-bg: #fce4ec; --zone-accent: #d81b60; }
+            .LLMAIConfigPage .zone-teal   { --zone-bg: #e0f2f1; --zone-accent: #00897b; }
             /* Sous-titre à l'intérieur d'une zone (un h3 découperait les onglets). */
             .LLMAIConfigPage .zoneSub {
                 margin: 1.2em 0 0.4em;
@@ -1494,7 +1495,8 @@
                             <span id="lblMemoryCardSaved" style="margin-left:0.8em;"></span>
                         </div>
 
-                        <h3 class="sectionTitle" id="secNotifications" style="margin-top:1.5em;" data-i18n="cfg.notifs.h">Notifications &amp; messages à l'écran</h3>
+                        <h3 class="sectionTitle zoneHead zone-ui" id="secNotifications" data-i18n="cfg.notifs.h">Notifications &amp; messages à l'écran</h3>
+                        <div class="zoneBody zone-ui">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.notifs.intro">
                             Deux canaux de livraison distincts : la notification persistante (stockée, livrée
                             par vos services de notification — Webhooks, SMTP…) et le message éphémère à
@@ -1554,8 +1556,10 @@
                             programmes recommandés « live » sont appariés (résultat de moins de 48 h) ;
                             aucune action sur vos timers ou votre bibliothèque.
                         </div>
+                        </div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.strmlib.h">Bibliothèque .strm des recommandations</h3>
+                        <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.strmlib.h">Bibliothèque .strm des recommandations</h3>
+                        <div class="zoneBody zone-rec">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.strmlib.desc">
                             Alternative manuelle à l'auto-programmation : après chaque exécution, l'extension
                             écrit une carte (.strm, .nfo, affiche) par recommandation à enregistrer —
@@ -1590,8 +1594,10 @@
                                 d'enregistrement pour ces comptes.
                             </div>
                         </div>
+                        </div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.orphan.h">Identification des enregistrements orphelins</h3>
+                        <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.orphan.h">Identification des enregistrements orphelins</h3>
+                        <div class="zoneBody zone-teal">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.desc">
                             Passe quotidienne (4 h) qui repère les enregistrements non identifiés
                             (sans id IMDb/TMDB — souvent des titres québécois absents de TMDB/TVDB)
@@ -1601,12 +1607,11 @@
                             écrits en verrouillant le titre du guide (jamais écrasé). Les irrésolus
                             sont marqués pour revue. Modifie des enregistrements.
                         </div>
-
+                        <div class="zoneSub" data-i18n="cfg.orphan.sub.run">Fonctionnement</div>
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkOrphanIdentifyEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.orphan.enabled">Activer la tâche d'identification des orphelins</span>
                         </label>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkOrphanIdentifyDryRun" />
                             <span class="checkboxLabel" data-i18n="cfg.orphan.dryrun">Mode simulation (aucune écriture)</span>
@@ -1617,44 +1622,6 @@
                             la qualité des résolutions avant d'activer l'application automatique.
                             À garder cochée pour les premiers passages.
                         </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkOrphanSearXngEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.orphan.searxng">Étape S3 : recherche web (SearXNG) pour les titres introuvables</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.searxng.desc">
-                            Si cochée, après S1 et S2 la tâche interroge SearXNG (URL configurée
-                            plus haut), extrait les ids IMDb des résultats et les valide via
-                            TMDB et le juge de synopsis. Résout les titres paraphrasés qu'aucun
-                            catalogue ne connaît (ex. « L'histoire de Jean Seberg » → le film
-                            « Seberg », 2019). Sans effet si ni SearXNG ni la clé Ollama ne sont
-                            configurés.
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkOrphanRetryNeedsReview" />
-                            <span class="checkboxLabel" data-i18n="cfg.orphan.retry">Retraiter les items marqués pour revue</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.retry.desc">
-                            Si cochée, les orphelins marqués « needs-review » sont retraités au
-                            lieu d'être sautés — l'étape S3 peut ainsi être repassée une fois
-                            SearXNG configuré. En cas de résolution, l'étiquette devient
-                            « identified ». Les déjà-identifiés restent sautés.
-                        </div>
-
-                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkOrphanEmbyFirstPass" />
-                            <span class="checkboxLabel" data-i18n="cfg.orphan.firstpass">Étape S0 : premier tri natif Emby (moteur « Identifier »)</span>
-                        </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.firstpass.desc">
-                            Si cochée, les orphelins passent d'abord par la recherche native
-                            d'Emby (le même moteur que le dialogue « Identifier », avec les clés
-                            configurées côté serveur) avant l'étape S1. Chaque candidat est
-                            vérifié sur le titre, l'année et le synopsis — un mauvais match est
-                            rejeté et la chaîne S1→S2→S3 se poursuit. Sans effet si la clé
-                            TMDB est absente.
-                        </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkOrphanValidateOnRecordingEnd" />
                             <span class="checkboxLabel" data-i18n="cfg.orphan.validate">Valider les métadonnées à la fin de chaque enregistrement</span>
@@ -1669,38 +1636,31 @@
                             au traitement. Sans cette case, la passe de 4 h reste le seul filet.
                             Activeable sans redémarrage ; respecte le mode simulation.
                         </div>
-
+                        <div class="zoneSub" data-i18n="cfg.orphan.sub.sources">Sources de recherche</div>
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
-                            <input type="checkbox" is="emby-checkbox" id="chkOrphanAuditTaggedIds" />
-                            <span class="checkboxLabel" data-i18n="cfg.orphan.audit">Auditer les items étiquetés qui ont reçu un id entre-temps</span>
+                            <input type="checkbox" is="emby-checkbox" id="chkOrphanEmbyFirstPass" />
+                            <span class="checkboxLabel" data-i18n="cfg.orphan.firstpass">Premier tri par Emby, moteur « Identifier » (étape S0)</span>
                         </label>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.audit.desc">
-                            Si cochée, les items marqués « introuvable » ou « à revoir » qui ont
-                            reçu un id Emby après coup sont ré-audités : la fiche TMDB de l'id
-                            posé est confrontée au titre de l'item. Si tout concorde : champs
-                            verrouillés et étiquette « identified ». Sinon (identification Emby
-                            fausse, ex. un homonyme) : ids retirés et reprise immédiate de la
-                            chaîne S1→S2→S3. Respecte le mode simulation. Modifie des métadonnées.
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.firstpass.desc">
+                            Si cochée, les orphelins passent d'abord par la recherche native
+                            d'Emby (le même moteur que le dialogue « Identifier », avec les clés
+                            configurées côté serveur) avant l'étape S1. Chaque candidat est
+                            vérifié sur le titre, l'année et le synopsis — un mauvais match est
+                            rejeté et la chaîne S1→S2→S3 se poursuit. Sans effet si la clé
+                            TMDB est absente.
                         </div>
-
-                        <div class="inputContainer">
-                        <textarea is="emby-textarea" id="txtOrphanExcludedTitles" rows="2"
-                                  label="Titres exclus (un titre par ligne)"
-                                  data-i18n-label="cfg.orphan.excluded"></textarea>
-                        <div class="fieldDescription" data-i18n-html="cfg.orphan.excluded.desc">
-                            Items que ni la validation de fin d'enregistrement ni la passe
-                            d'identification ne doivent jamais tenter d'identifier : une entrée
-                            correspond au titre exact, ou à un préfixe suivi d'une frontière de mot
-                            (« Le téléjournal » attrape « Le téléjournal avec Claudine Bourbonnais »,
-                            jamais « Le téléjournaliste ») ; casse et accents tolérés. Un item exclu
-                            ne reçoit aucun appel d'identification ni étiquette — conçu pour les
-                            enregistrements éphémères volontairement non identifiés (ex. les
-                            nouvelles quotidiennes, regardées puis supprimées). Vide = aucune
-                            exclusion.
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkOrphanSearXngEnabled" />
+                            <span class="checkboxLabel" data-i18n="cfg.orphan.searxng">Recherche web (SearXNG) pour les titres introuvables (étape S3)</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.searxng.desc">
+                            Si cochée, après S1 et S2 la tâche interroge SearXNG (URL configurée
+                            plus haut), extrait les ids IMDb des résultats et les valide via
+                            TMDB et le juge de synopsis. Résout les titres paraphrasés qu'aucun
+                            catalogue ne connaît (ex. « L'histoire de Jean Seberg » → le film
+                            « Seberg », 2019). Sans effet si ni SearXNG ni la clé Ollama ne sont
+                            configurés.
                         </div>
-                        </div>
-
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.aisearch.h">Recherche « Identifier » assistée (dialogue Identifier d'Emby)</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.aisearch.desc">
                             L'extension se place comme fournisseur dans le
                             dialogue « Identifier » d'Emby (film + série). À
@@ -1719,7 +1679,6 @@
                             maintenu automatiquement au démarrage et aux
                             scans.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkIdentifyAiSearchEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.aisearch.flag">Proposer des candidats IA dans le dialogue « Identifier » d'Emby</span>
@@ -1735,7 +1694,50 @@
                         <!-- id : cible du lien profond de notification « fiche
                              croisée » (&section=crosskind dans le hash —
                              config.js déplie et défile jusqu'à la section). -->
-                        <h3 class="sectionTitle" id="secCrossKind" style="margin-top:1.5em;" data-i18n="cfg.crosskind.h">File de régularisation « cross-kind »</h3>
+                        <div class="zoneSub" data-i18n="cfg.orphan.sub.retry">Reprises</div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkOrphanRetryNeedsReview" />
+                            <span class="checkboxLabel" data-i18n="cfg.orphan.retry">Retraiter les items marqués pour revue</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.retry.desc">
+                            Si cochée, les orphelins marqués « needs-review » sont retraités au
+                            lieu d'être sautés — l'étape S3 peut ainsi être repassée une fois
+                            SearXNG configuré. En cas de résolution, l'étiquette devient
+                            « identified ». Les déjà-identifiés restent sautés.
+                        </div>
+                        <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
+                            <input type="checkbox" is="emby-checkbox" id="chkOrphanAuditTaggedIds" />
+                            <span class="checkboxLabel" data-i18n="cfg.orphan.audit">Auditer les items étiquetés qui ont reçu un id entre-temps</span>
+                        </label>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.orphan.audit.desc">
+                            Si cochée, les items marqués « introuvable » ou « à revoir » qui ont
+                            reçu un id Emby après coup sont ré-audités : la fiche TMDB de l'id
+                            posé est confrontée au titre de l'item. Si tout concorde : champs
+                            verrouillés et étiquette « identified ». Sinon (identification Emby
+                            fausse, ex. un homonyme) : ids retirés et reprise immédiate de la
+                            chaîne S1→S2→S3. Respecte le mode simulation. Modifie des métadonnées.
+                        </div>
+                        <div class="zoneSub" data-i18n="cfg.orphan.sub.excl">Exclusions</div>
+                        <div class="inputContainer">
+                        <textarea is="emby-textarea" id="txtOrphanExcludedTitles" rows="2"
+                                  label="Titres exclus (un titre par ligne)"
+                                  data-i18n-label="cfg.orphan.excluded"></textarea>
+                        <div class="fieldDescription" data-i18n-html="cfg.orphan.excluded.desc">
+                            Items que ni la validation de fin d'enregistrement ni la passe
+                            d'identification ne doivent jamais tenter d'identifier : une entrée
+                            correspond au titre exact, ou à un préfixe suivi d'une frontière de mot
+                            (« Le téléjournal » attrape « Le téléjournal avec Claudine Bourbonnais »,
+                            jamais « Le téléjournaliste ») ; casse et accents tolérés. Un item exclu
+                            ne reçoit aucun appel d'identification ni étiquette — conçu pour les
+                            enregistrements éphémères volontairement non identifiés (ex. les
+                            nouvelles quotidiennes, regardées puis supprimées). Vide = aucune
+                            exclusion.
+                        </div>
+                        </div>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-teal" id="secCrossKind" data-i18n="cfg.crosskind.h">Œuvres au mauvais type : file de régularisation (cross-kind)</h3>
+                        <div class="zoneBody zone-teal">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.crosskind.desc">
                             Œuvres enregistrées par Emby sous le mauvais type. Deux sources alimentent la
                             file : les items étiquetés llmai-cross-kind (fiche film sur un item série, ou
@@ -1882,6 +1884,7 @@
                             </div>
                             <div id="ckDlgResult" class="ckResult"></div>
                         </dialog>
+                        </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.audit.h">Audit santé du serveur</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.audit.desc">

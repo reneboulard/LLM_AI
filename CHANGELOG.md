@@ -44,6 +44,11 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   prend en compte (vert), instructions de l'IA et limites (mauve) et séries « prêtes à
   dévorer » (orange). Deux libellés sont plus clairs : « Instructions de l'IA « ce soir »
   (prompt) » et « Durée de validité du résultat (cache, heures) ».
+  L'onglet « Médias » aussi : notifications et messages à l'écran (rose), bibliothèque .strm
+  (orange), identification des enregistrements orphelins et file de régularisation (sarcelle).
+  L'identification est rangée en quatre blocs (fonctionnement, sources de recherche, reprises,
+  exclusions) et la recherche « Identifier » assistée y est intégrée. Trois libellés sont plus
+  parlants, avec le terme technique entre parenthèses (étape S3, étape S0, cross-kind).
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -81,6 +86,11 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   account (green), AI instructions and limits (purple) and "ready to binge" series (orange).
   Two labels are clearer: "“Tonight” AI instructions (prompt)" and "Result validity (cache,
   hours)".
+  The "Media" tab too: notifications and on-screen messages (pink), .strm library (orange),
+  orphan recordings identification and the regularization queue (teal). Identification is
+  arranged in four blocks (how it runs, search sources, retries, exclusions) and the assisted
+  "Identify" search is part of it. Three labels are clearer, with the technical term in
+  parentheses (S3 stage, S0 stage, cross-kind).
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between
