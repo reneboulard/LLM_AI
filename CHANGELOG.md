@@ -52,6 +52,10 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   L'onglet « Mémoire » aussi : ce que l'IA enregistre (vert), fiche mémoire de l'IA (mauve)
   et langues d'interface (sarcelle, la couleur des outils d'entretien). Trois libellés disent
   « IA » au lieu de « LLM ».
+  L'onglet « Chat » aussi : mémoire de la conversation (vert), actions du chat (orange),
+  modification des instructions de l'IA (mauve), chat externe (jaune, qui devient la couleur
+  des connexions et des clés) et enregistrements à la voix (orange). Le sous-titre « Chat
+  externe — app compagnon » est maintenant traduit.
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -97,6 +101,10 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   The "Memory" tab too: what the AI records (green), the AI memory card (purple) and the
   interface languages (teal, the color of maintenance tools). Three labels say "AI" instead
   of "LLM".
+  The "Chat" tab too: conversation memory (green), chat actions (orange), changes to the AI's
+  instructions (purple), external chat (yellow, which becomes the color of connections and
+  keys) and voice recordings (orange). The "External chat — companion app" subtitle is now
+  translated.
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between

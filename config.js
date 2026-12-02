@@ -785,7 +785,7 @@ define(["loading"], function (loading) {
         { id: "tab-tonight", i18n: "cfg.tab.tonight", heads: ["cfg.tonight.h", "cfg.tonight.out.h", "cfg.tonight.ctx.h", "cfg.tonight.engine.h", "cfg.tonight.binge.h"] },
         { id: "tab-media",   i18n: "cfg.tab.media",   heads: ["cfg.notifs.h", "cfg.strmlib.h", "cfg.orphan.h", "cfg.crosskind.h"] },
         { id: "tab-memory",  i18n: "cfg.tab.memory",  heads: ["cfg.memory.h", "cfg.memory.rec.h", "cfg.memory.card.h", "cfg.i18n.h"] },
-        { id: "tab-chat",    i18n: "cfg.tab.chat",    heads: ["cfg.chat.h"] },
+        { id: "tab-chat",    i18n: "cfg.tab.chat",    heads: ["cfg.chat.h", "cfg.chat.mem.h", "cfg.chat.act.h", "cfg.chat.prm.h", "cfg.chat.ext.h", "cfg.chat.voice.h"] },
         // Onglet OUTIL (v2.9.0) : panneau préexistant HORS du <form>
         // (pas un réglage). `tool: true` = makeTabs ne le déplace pas, il
         // le référencie tel quel ; au premier affichage, config.js charge

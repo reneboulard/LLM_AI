@@ -2054,19 +2054,21 @@
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.chat.h">Chat avec l'assistant IA</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.desc">
-                            Conversation multi-tours avec l'agent LLM, dans l'onglet
+                            Conversation multi-tours avec l'assistant IA, dans l'onglet
                             « 💬 Direct » de cette page. Il dispose de tous les outils de l'extension (guide TV, bibliothèque, TMDB/TVDB, recherche web, nouveautés
-                            web, audit système) et suit les priorités de serveurs LLM configurées
-                            ci-dessus. L'historique est maintenu par la page ; la directive et la
-                            documentation des outils sont envoyées au LLM une seule fois, au début
+                            web, audit système) et suit les priorités de serveurs d'IA configurées
+                            dans l'onglet « IA & services ». L'historique est maintenu par la page ; la directive et la
+                            documentation des outils sont envoyées à l'IA une seule fois, au début
                             de la conversation. Réservé aux administrateurs (cette page l'est).
                         </div>
 
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.live.desc">
                             L'onglet « 💬 Direct » (à droite de celui-ci) embarque la
-                            conversation interactive : chaque question déclenche un tour LLM.
+                            conversation interactive : chaque question déclenche un tour de l'IA.
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.chat.mem.h">Mémoire de la conversation</h3>
+                        <div class="zoneBody zone-svc">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkChatMemoryEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.chat.memory.flag">Mémoire de conversation (reprendre le dernier chat)</span>
@@ -2081,7 +2083,10 @@
                             le prompt. En cas d'échec LLM, la conversation suivante continue
                             sans mémoire.
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.chat.act.h">Actions du chat</h3>
+                        <div class="zoneBody zone-rec">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.actions.desc">
                             Le chat peut agir sur les mêmes surfaces que l'extension — cartes .strm
                             « AI Suggestions », timers d'enregistrement, étiquette
@@ -2108,9 +2113,13 @@
                                 <div class="fieldDescription" data-i18n-html="cfg.chat.actions.cap.desc">Plafond cumulé par conversation (compteur en mémoire serveur, remis au redémarrage). Défaut 30.</div>
                             </div>
                         </div>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.chat.prm.h">Modification des instructions de l'IA</h3>
+                        <div class="zoneBody zone-prompt">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkChatPrompts" />
-                            <span class="checkboxLabel" data-i18n="cfg.chat.prompts">Autoriser le chat à proposer des modifications des prompts</span>
+                            <span class="checkboxLabel" data-i18n="cfg.chat.prompts">Autoriser le chat à proposer des modifications des instructions de l'IA (prompts)</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.prompts.desc">
                             Le chat peut lire les cinq prompts de la configuration et proposer
@@ -2120,8 +2129,10 @@
                             chemin d'écriture direct. Les modes d'édition du menu déroulant
                             de la page chat restent disponibles sans cette case.
                         </div>
+                        </div>
 
-                        <div class="sectionTitleTextButton" style="margin-top:1.4em;">Chat externe — app compagnon</div>
+                        <h3 class="sectionTitle zoneHead zone-ai" data-i18n="cfg.chat.ext.h">Chat externe — app compagnon</h3>
+                        <div class="zoneBody zone-ai">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.extchat.desc">
                             Pour une app compagnon (script Python autonome fourni avec l'extension,
                             dossier chat-external — aucun serveur web à installer) :
@@ -2165,7 +2176,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="inputContainer" style="display:flex;gap:1.5em;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;max-width:420px;">
                                 <input is="emby-input" type="number" id="numExternalChatPerMinute"
@@ -2186,7 +2196,10 @@
                                 </div>
                             </div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-rec" data-i18n="cfg.chat.voice.h">Enregistrements à la voix</h3>
+                        <div class="zoneBody zone-rec">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkExternalChatRecordings" />
                             <span class="checkboxLabel" data-i18n="cfg.extchat.rec.enabled">Enregistrements à la voix (confirmation par code)</span>
@@ -2225,6 +2238,7 @@
                                     0 = illimité. Défaut 3.
                                 </div>
                             </div>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.libreview.h">Gestion bibliothèque (évaluation IA des suppressions)</h3>
