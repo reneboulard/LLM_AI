@@ -1898,11 +1898,12 @@
                             l'ouverture de la page. Réservé aux administrateurs.
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.audit.act.h">Activation et permissions</h3>
+                        <div class="zoneBody zone-teal">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkAuditEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.audit.enabled">Activer l'audit (/Plugins/LLMAI/Audit)</span>
+                            <span class="checkboxLabel" data-i18n="cfg.audit.enabled">Activer l'audit de santé du serveur</span>
                         </label>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkAuditRemediationEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.audit.remediation">Autoriser l'agent à agir (arrêter une lecture, déclencher une tâche, envoyer un message)</span>
@@ -1912,10 +1913,13 @@
                             rapport. Cochée, il peut les exécuter pendant l'audit. Dans tous les cas, il
                             n'agit jamais sans demande explicite.
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.audit.prm.h">Instructions de l'audit</h3>
+                        <div class="zoneBody zone-prompt">
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtAuditPrompt"
-                                      label="Prompt de l'audit"
+                                      label="Instructions de l'audit (prompt)"
                                       data-i18n-label="cfg.audit.prompt"
                                       rows="6"></textarea>
                             <button is="emby-button" type="button" class="raised btnResetPrompt"
@@ -1929,7 +1933,6 @@
                                 mais conservez la phrase qui interdit les actions de remédiation.
                             </div>
                         </div>
-
                         <div class="selectContainer" style="max-width:420px;margin-top:0.4em;">
                             <select is="emby-select" id="selAuditMode" label="Mode d'exécution de l'audit" data-i18n-label="cfg.audit.mode">
                                 <option value="single" data-i18n="cfg.audit.mode.single">Agent adaptatif (modèle puissant / cloud)</option>
@@ -1943,7 +1946,6 @@
                                 d'exécuter les actions de remédiation.
                             </div>
                         </div>
-
                         <div class="inputContainer" style="margin-top:0.4em;">
                             <input is="emby-input" type="text" id="txtAuditFocus" style="max-width:420px;"
                                    label="Focus optionnel de l'audit"
@@ -1984,6 +1986,10 @@
                                 color: #888; font-size: 11px; margin-bottom: 0.6em;
                             }
                         </style>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.audit.run.h">Lancer l'audit</h3>
+                        <div class="zoneBody zone-teal">
                         <div style="margin:0.8em 0;">
                             <button is="emby-button" type="button" class="raised block" id="btnRunAudit" data-i18n="cfg.audit.run">
                                 Lancer l'audit
@@ -1996,6 +2002,7 @@
                             </div>
                         </div>
                         <div id="auditReport" class="auditReport" style="display:none;"></div>
+                        </div>
 
                         <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.i18n.h">Langues d'interface</h3>
                         <div class="zoneBody zone-teal">
@@ -2250,7 +2257,6 @@
                             sur votre clic ; « Conserver » inscrit le média dans une liste à ne plus proposer.
                             L'évaluation porte sur les médiathèques non cochées ci-dessous.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkLibReviewEnabled" />
                             <span class="checkboxLabel" data-i18n="cfg.libreview.enabled">Activer la tâche planifiée « Gestion bibliothèque »</span>
@@ -2261,9 +2267,11 @@
                             par défaut (consomme des appels LLM).
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.libreview.prm.h">Instructions de l'IA</h3>
+                        <div class="zoneBody zone-prompt">
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtLibReviewTask" rows="5"
-                                      label="Tâche (planification | prompt FILMS)"
+                                      label="Planification et instructions — Films (prompt)"
                                       data-i18n-label="cfg.libreview.task"
                                       data-sched-preview="schedPreviewLibReview"
                                       spellcheck="false"></textarea>
@@ -2279,10 +2287,9 @@
                                 propre prompt ci-dessous.
                             </div>
                         </div>
-
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtLibReviewTaskSeries" rows="5"
-                                      label="Prompt SÉRIES"
+                                      label="Instructions — Séries (prompt)"
                                       data-i18n-label="cfg.libreview.task.series"
                                       spellcheck="false"></textarea>
                             <button is="emby-button" type="button" class="raised btnResetPrompt"
@@ -2295,10 +2302,9 @@
                                 Pour une série, l'id proposé est celui de la série entière : la suppression emporte tous ses épisodes.
                             </div>
                         </div>
-
                         <div class="inputContainer" style="max-width:520px;">
                             <input is="emby-input" type="text" id="txtLibReviewBrief"
-                                   label="Consigne par défaut du run planifié"
+                                   label="Consigne par défaut de la tâche planifiée"
                                    data-i18n-label="cfg.libreview.brief"
                                    data-i18n-ph="cfg.libreview.brief.ph"
                                    placeholder="ex. focus sur les doublons cette semaine" />
@@ -2307,27 +2313,10 @@
                                 ci-dessous peut passer sa propre consigne.
                             </div>
                         </div>
-
-                        <div class="inputContainer" style="display:flex;gap:1em;align-items:flex-end;flex-wrap:wrap;">
-                            <div style="flex:1 1 320px;">
-                                <input is="emby-input" type="text" id="txtLibReviewRunBrief"
-                                       label="Consigne de ce lancement (optionnel)"
-                                       data-i18n-label="cfg.libreview.runbrief"
-                                       data-i18n-ph="cfg.libreview.runbrief.ph"
-                                       placeholder="ex. seulement les films vus il y a plus d'un an" />
-                            </div>
-                            <div style="flex:0 0 auto;">
-                                <input is="emby-input" type="number" id="numLibReviewMaxBatch"
-                                       label="Candidats max par run"
-                                       data-i18n-label="cfg.libreview.maxbatch"
-                                       min="10" max="200" />
-                            </div>
-                        </div>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.libreview.maxbatch.desc">
-                            Plafond de candidats (films, puis séries séparément) envoyés au LLM par run — protège le
-                            contexte du modèle. Défaut 60.
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.libreview.eval.h">Ce que l'IA évalue</h3>
+                        <div class="zoneBody zone-svc">
                         <div class="inputContainer" style="display:flex;gap:1em;align-items:flex-end;flex-wrap:wrap;">
                             <div style="flex:0 0 auto;">
                                 <input is="emby-input" type="number" id="numLibReviewUnplayedMinDays"
@@ -2347,7 +2336,6 @@
                             = historique + favoris de l'usager désigné ci-dessous (défaut : premier admin), pour des
                             justifications motivées.
                         </div>
-
                         <div class="inputContainer" style="max-width:340px;">
                             <input is="emby-input" type="text" id="txtLibReviewTasteUser"
                                    label="Usager du profil de goûts"
@@ -2359,7 +2347,6 @@
                                 — uniquement la référence de goûts du classement.
                             </div>
                         </div>
-
                         <div class="inputContainer" style="margin-top:0.8em;">
                             <div class="fieldDescription" style="font-weight:bold;" data-i18n="cfg.libreview.libs.h">
                                 Médiathèques évaluées
@@ -2372,7 +2359,29 @@
                             </div>
                             <div id="librevLibsList" style="display:flex;flex-direction:column;gap:0.3em;max-width:520px;"></div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.libreview.run.h">Lancer et rapport</h3>
+                        <div class="zoneBody zone-teal">
+                        <div class="inputContainer" style="display:flex;gap:1em;align-items:flex-end;flex-wrap:wrap;">
+                            <div style="flex:1 1 320px;">
+                                <input is="emby-input" type="text" id="txtLibReviewRunBrief"
+                                       label="Consigne de ce lancement (optionnel)"
+                                       data-i18n-label="cfg.libreview.runbrief"
+                                       data-i18n-ph="cfg.libreview.runbrief.ph"
+                                       placeholder="ex. seulement les films vus il y a plus d'un an" />
+                            </div>
+                            <div style="flex:0 0 auto;">
+                                <input is="emby-input" type="number" id="numLibReviewMaxBatch"
+                                       label="Candidats max par run"
+                                       data-i18n-label="cfg.libreview.maxbatch"
+                                       min="10" max="200" />
+                            </div>
+                        </div>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.libreview.maxbatch.desc">
+                            Plafond de candidats (films, puis séries séparément) envoyés au LLM par run — protège le
+                            contexte du modèle. Défaut 60.
+                        </div>
                         <div style="margin:0.8em 0;">
                             <button is="emby-button" type="button" class="raised block" id="btnRunLibReview" data-i18n="cfg.libreview.run">
                                 Lancer l'évaluation
@@ -2489,6 +2498,8 @@
                         <!-- Pied sticky : « Enregistrer » reste visible quel que
                              soit l'onglet actif (le formulaire est global). Le
                              bandeau « non enregistré » est rempli par config.js. -->
+                        </div>
+
                         <div class="footer-actions">
                             <span class="dirtyHint" id="dirtyHint" data-i18n="cfg.tab.dirty">● modifications non enregistrées</span>
                             <button is="emby-button" type="submit" class="raised button-submit block" data-i18n="cfg.save">

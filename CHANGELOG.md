@@ -56,6 +56,9 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   modification des instructions de l'IA (mauve), chat externe (jaune, qui devient la couleur
   des connexions et des clés) et enregistrements à la voix (orange). Le sous-titre « Chat
   externe — app compagnon » est maintenant traduit.
+  Les onglets « Audit » (activation et permissions, instructions, lancement) et « Bibliothèque »
+  (instructions de l'IA, ce que l'IA évalue, lancement et rapport) suivent le même principe.
+  Cinq libellés sont plus clairs, par exemple « Activer l'audit de santé du serveur ».
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -105,6 +108,9 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   instructions (purple), external chat (yellow, which becomes the color of connections and
   keys) and voice recordings (orange). The "External chat — companion app" subtitle is now
   translated.
+  The "Audit" tab (activation and permissions, instructions, run) and the "Library" tab (AI
+  instructions, what the AI evaluates, run and report) follow the same principle. Five labels
+  are clearer, for example "Enable the server health audit".
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between

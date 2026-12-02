@@ -792,8 +792,8 @@ define(["loading"], function (loading) {
         // le module AMD LLMAIChatPageJS (lazy) et appelle init(panneau) ;
         // le pied sticky « Enregistrer » est masqué sur cet onglet.
         { id: "tab-chatlive", i18n: "cfg.tab.chatlive", tool: true },
-        { id: "tab-audit",   i18n: "cfg.tab.audit",   heads: ["cfg.audit.h"] },
-        { id: "tab-libreview", i18n: "cfg.tab.libreview", heads: ["cfg.libreview.h"] }
+        { id: "tab-audit",   i18n: "cfg.tab.audit",   heads: ["cfg.audit.h", "cfg.audit.act.h", "cfg.audit.prm.h", "cfg.audit.run.h"] },
+        { id: "tab-libreview", i18n: "cfg.tab.libreview", heads: ["cfg.libreview.h", "cfg.libreview.prm.h", "cfg.libreview.eval.h", "cfg.libreview.run.h"] }
     ];
     var TAB_KEY = "llmai.cfg.tab"; // onglet actif persisté (préférence navigateur admin)
     // Onglets outils : le pied « Enregistrer » n'a pas de sens (pas de
