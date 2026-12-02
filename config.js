@@ -778,14 +778,13 @@ define(["loading"], function (loading) {
 
     // Regroupement fixe des h3.sectionTitle en onglets. Chaque entrée :
     // id du panneau, clé i18n du libellé de l'onglet, clés data-i18n des h3
-    // du groupe. Un h3 hors de tout groupe (ex. la sous-section « fiche
-    // mémoire » cfg.memory.cardview.h) reste rattaché au groupe courant.
+    // du groupe. Un h3 hors de tout groupe reste rattaché au groupe courant.
     var TAB_GROUPS = [
         { id: "tab-llm",     i18n: "cfg.tab.llm",     heads: ["cfg.backends.h", "cfg.apikeys.h", "cfg.prompts.h", "cfg.logzone.h"] },
         { id: "tab-guide",   i18n: "cfg.tab.guide",   heads: ["cfg.filters.h", "cfg.autorec.h", "cfg.display.h", "cfg.feedback.h"] },
         { id: "tab-tonight", i18n: "cfg.tab.tonight", heads: ["cfg.tonight.h", "cfg.tonight.out.h", "cfg.tonight.ctx.h", "cfg.tonight.engine.h", "cfg.tonight.binge.h"] },
         { id: "tab-media",   i18n: "cfg.tab.media",   heads: ["cfg.notifs.h", "cfg.strmlib.h", "cfg.orphan.h", "cfg.crosskind.h"] },
-        { id: "tab-memory",  i18n: "cfg.tab.memory",  heads: ["cfg.memory.h", "cfg.i18n.h"] },
+        { id: "tab-memory",  i18n: "cfg.tab.memory",  heads: ["cfg.memory.h", "cfg.memory.rec.h", "cfg.memory.card.h", "cfg.i18n.h"] },
         { id: "tab-chat",    i18n: "cfg.tab.chat",    heads: ["cfg.chat.h"] },
         // Onglet OUTIL (v2.9.0) : panneau préexistant HORS du <form>
         // (pas un réglage). `tool: true` = makeTabs ne le déplace pas, il

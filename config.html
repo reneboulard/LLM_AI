@@ -1437,9 +1437,11 @@
                             plafonné), aucune donnée sortante.
                         </div>
 
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.memory.rec.h">Ce que l'IA enregistre</h3>
+                        <div class="zoneBody zone-svc">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkDecisionLogEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.memory.decisions.flag">Journaliser les décisions du LLM (recommandation, raison, candidats)</span>
+                            <span class="checkboxLabel" data-i18n="cfg.memory.decisions.flag">Journaliser les décisions de l'IA (recommandation, raison, candidats)</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.memory.decisions.desc">
                             À chaque recommandation (« À regarder ce soir », enregistrements) et chaque
@@ -1448,10 +1450,9 @@
                             Double aussi l'écriture dans le journal des recommandations, requis
                             par l'analyse hebdomadaire.
                         </div>
-
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkPlaybackTelemetryEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.memory.playback.flag">Télémétrie de lecture (% visionné de chaque lecture)</span>
+                            <span class="checkboxLabel" data-i18n="cfg.memory.playback.flag">Suivi de la lecture : % visionné de chaque lecture (télémétrie)</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.memory.playback.desc">
                             À chaque fin de lecture, écrit « playback.json » (item,
@@ -1463,10 +1464,13 @@
                             (moins de 5 %), abandon (5 à 50 %), contenu validé (plus de 80 %). Aucun
                             effet sur la lecture elle-même.
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.memory.card.h">Fiche mémoire de l'IA</h3>
+                        <div class="zoneBody zone-prompt">
                         <label class="emby-checkbox-label" style="display:flex;align-items:center;gap:0.5em;margin:0.6em 0;">
                             <input type="checkbox" is="emby-checkbox" id="chkMemoryCardEnabled" />
-                            <span class="checkboxLabel" data-i18n="cfg.memory.card.flag">Activer la fiche mémoire du LLM (révision hebdomadaire)</span>
+                            <span class="checkboxLabel" data-i18n="cfg.memory.card.flag">Activer la fiche mémoire de l'IA (révision hebdomadaire)</span>
                         </label>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.memory.card.desc">
                             Tâche hebdomadaire (dimanche 4 h 40) : le LLM réécrit lui-même sa fiche
@@ -1476,9 +1480,8 @@
                             enregistrement, chat) et remplace la directive de la boucle de
                             rétroaction. En cas d'échec, la fiche précédente est conservée.
                         </div>
-
                         <div style="margin:0.8em 0 1.2em;">
-                            <h3 class="sectionTitle" style="margin-top:0.4em;margin-bottom:0.5em;" data-i18n="cfg.memory.cardview.h">Fiche mémoire actuelle</h3>
+                            <div class="zoneSub" data-i18n="cfg.memory.cardview.h">Fiche mémoire actuelle</div>
                             <div class="fieldDescription" style="margin-bottom:0.6em;" data-i18n-html="cfg.memory.cardview.desc">
                                 Lecture et édition admin : vous pouvez corriger la fiche à la main
                                 (le LLM la réécrira la semaine suivante à partir de votre version).
@@ -1493,6 +1496,7 @@
                                 <span data-i18n="cfg.memory.cardview.save">Enregistrer la fiche</span>
                             </button>
                             <span id="lblMemoryCardSaved" style="margin-left:0.8em;"></span>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle zoneHead zone-ui" id="secNotifications" data-i18n="cfg.notifs.h">Notifications &amp; messages à l'écran</h3>
@@ -1993,7 +1997,8 @@
                         </div>
                         <div id="auditReport" class="auditReport" style="display:none;"></div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.i18n.h">Langues d'interface</h3>
+                        <h3 class="sectionTitle zoneHead zone-teal" data-i18n="cfg.i18n.h">Langues d'interface</h3>
+                        <div class="zoneBody zone-teal">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.i18n.desc">
                             Ajoute ou entretient une langue d'interface de l'extension (pages de configuration,
                             messages serveur, app compagnon) avec le LLM configuré ici. La génération passe
@@ -2045,6 +2050,7 @@
                         </div>
                         <div id="divI18nRun" class="auditReport" style="display:none;"></div>
                         <div id="divI18nReport" class="auditReport" style="display:none;"></div>
+                        </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.chat.h">Chat avec l'assistant IA</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.desc">

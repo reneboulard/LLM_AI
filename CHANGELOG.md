@@ -49,6 +49,9 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   L'identification est rangée en quatre blocs (fonctionnement, sources de recherche, reprises,
   exclusions) et la recherche « Identifier » assistée y est intégrée. Trois libellés sont plus
   parlants, avec le terme technique entre parenthèses (étape S3, étape S0, cross-kind).
+  L'onglet « Mémoire » aussi : ce que l'IA enregistre (vert), fiche mémoire de l'IA (mauve)
+  et langues d'interface (sarcelle, la couleur des outils d'entretien). Trois libellés disent
+  « IA » au lieu de « LLM ».
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -91,6 +94,9 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   arranged in four blocks (how it runs, search sources, retries, exclusions) and the assisted
   "Identify" search is part of it. Three labels are clearer, with the technical term in
   parentheses (S3 stage, S0 stage, cross-kind).
+  The "Memory" tab too: what the AI records (green), the AI memory card (purple) and the
+  interface languages (teal, the color of maintenance tools). Three labels say "AI" instead
+  of "LLM".
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between
