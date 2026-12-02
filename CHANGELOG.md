@@ -31,34 +31,17 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
   être enregistré, le journal indique maintenant le type et l'identifiant de l'élément ainsi
   que la cause complète.
 - **Page de configuration plus lisible.** Les onglets ont des titres courts (« IA & services »,
-  « Guide TV », « Direct », « Bibliothèque »…) pour tenir sur une seule ligne ; une infobulle
-  donne le nom complet. Le volet « IA & services » est découpé en quatre zones de couleur :
-  serveurs et clés de l'IA (jaune), services d'information (vert), instructions de l'IA et
-  tâches planifiées (mauve) et journal du plugin (bleu). Les clés Ollama et Gemini se trouvent
-  maintenant avec les serveurs.
-  L'onglet « Guide TV » est découpé de la même façon : ce que l'IA analyse (vert, avec la
-  traduction des genres), enregistrements automatiques (orange), affichage et alertes (rose,
-  où la notification de fin de tâche rejoint les badges et les popups) et apprentissage de
-  l'IA (mauve).
-  L'onglet « Ce soir » l'est aussi : où apparaissent les recommandations (rose), ce que l'IA
-  prend en compte (vert), instructions de l'IA et limites (mauve) et séries « prêtes à
-  dévorer » (orange). Deux libellés sont plus clairs : « Instructions de l'IA « ce soir »
-  (prompt) » et « Durée de validité du résultat (cache, heures) ».
-  L'onglet « Médias » aussi : notifications et messages à l'écran (rose), bibliothèque .strm
-  (orange), identification des enregistrements orphelins et file de régularisation (sarcelle).
-  L'identification est rangée en quatre blocs (fonctionnement, sources de recherche, reprises,
-  exclusions) et la recherche « Identifier » assistée y est intégrée. Trois libellés sont plus
-  parlants, avec le terme technique entre parenthèses (étape S3, étape S0, cross-kind).
-  L'onglet « Mémoire » aussi : ce que l'IA enregistre (vert), fiche mémoire de l'IA (mauve)
-  et langues d'interface (sarcelle, la couleur des outils d'entretien). Trois libellés disent
-  « IA » au lieu de « LLM ».
-  L'onglet « Chat » aussi : mémoire de la conversation (vert), actions du chat (orange),
-  modification des instructions de l'IA (mauve), chat externe (jaune, qui devient la couleur
-  des connexions et des clés) et enregistrements à la voix (orange). Le sous-titre « Chat
-  externe — app compagnon » est maintenant traduit.
-  Les onglets « Audit » (activation et permissions, instructions, lancement) et « Bibliothèque »
-  (instructions de l'IA, ce que l'IA évalue, lancement et rapport) suivent le même principe.
-  Cinq libellés sont plus clairs, par exemple « Activer l'audit de santé du serveur ».
+  « Guide TV », « Direct », « Bibliothèque »…) qui tiennent sur une seule ligne, avec une
+  infobulle qui donne le nom complet. Chaque onglet est découpé en zones de couleur, chacune
+  avec son titre : jaune pour les serveurs et les clés, vert pour ce que l'IA analyse ou
+  enregistre, mauve pour les instructions de l'IA, bleu pour le journal, orange pour les
+  enregistrements, rose pour l'affichage et les alertes, sarcelle pour l'entretien et les
+  outils. Quelques réglages changent de place : les clés Ollama et Gemini rejoignent les
+  serveurs, la notification de fin de tâche rejoint les autres alertes, la recherche
+  « Identifier » assistée rejoint l'identification des orphelins et la traduction des genres
+  rejoint les filtres du guide. Une quinzaine de libellés sont plus clairs, avec le terme
+  technique entre parenthèses quand il aide à retrouver une ligne du journal (par exemple
+  « Détaillé (Debug) », « étape S3 », « cross-kind »).
 - **Textes de la page de configuration sans jargon.** Dans la version française, « LLM » est
   remplacé par « IA » ou par « serveur d'IA » dans les libellés et les descriptions (par
   exemple « Langue de réponse de l'IA », « + Ajouter un serveur d'IA »).
@@ -87,33 +70,16 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   every night.
 - **Failed favorite: full message.** When an "À regarder ce soir" favorite cannot be saved,
   the log now shows the item's type and identifier and the complete cause.
-- **Clearer configuration page.** Tabs have short titles ("AI & services", "TV guide",
-  "Live", "Library"…) so they fit on a single line; a tooltip shows the full name. The
-  "AI & services" tab is split into four colored areas: AI servers and keys (yellow),
-  information services (green), AI instructions and scheduled tasks (purple) and plugin log
-  (blue). The Ollama and Gemini keys now sit with the servers.
-  The "TV guide" tab is split the same way: what the AI analyzes (green, with the genre
-  translation), automatic recordings (orange), display and alerts (pink, where the end-of-task
-  notification joins the badges and popups) and AI learning (purple).
-  The "Tonight" tab is too: where the recommendations appear (pink), what the AI takes into
-  account (green), AI instructions and limits (purple) and "ready to binge" series (orange).
-  Two labels are clearer: "“Tonight” AI instructions (prompt)" and "Result validity (cache,
-  hours)".
-  The "Media" tab too: notifications and on-screen messages (pink), .strm library (orange),
-  orphan recordings identification and the regularization queue (teal). Identification is
-  arranged in four blocks (how it runs, search sources, retries, exclusions) and the assisted
-  "Identify" search is part of it. Three labels are clearer, with the technical term in
-  parentheses (S3 stage, S0 stage, cross-kind).
-  The "Memory" tab too: what the AI records (green), the AI memory card (purple) and the
-  interface languages (teal, the color of maintenance tools). Three labels say "AI" instead
-  of "LLM".
-  The "Chat" tab too: conversation memory (green), chat actions (orange), changes to the AI's
-  instructions (purple), external chat (yellow, which becomes the color of connections and
-  keys) and voice recordings (orange). The "External chat — companion app" subtitle is now
-  translated.
-  The "Audit" tab (activation and permissions, instructions, run) and the "Library" tab (AI
-  instructions, what the AI evaluates, run and report) follow the same principle. Five labels
-  are clearer, for example "Enable the server health audit".
+- **Clearer configuration page.** Tabs have short titles ("AI & services", "TV guide", "Live",
+  "Library"…) that fit on a single line, with a tooltip showing the full name. Each tab is
+  split into colored areas, each with its own title: yellow for servers and keys, green for
+  what the AI analyzes or records, purple for the AI's instructions, blue for the log, orange
+  for recordings, pink for display and alerts, teal for maintenance and tools. A few settings
+  move: the Ollama and Gemini keys join the servers, the end-of-task notification joins the
+  other alerts, the assisted "Identify" search joins the orphans identification and the genre
+  translation joins the TV guide filters. About fifteen labels are clearer, with the technical
+  term in parentheses when it helps to find a line in the log (for example "Detailed (Debug)",
+  "S3 stage", "cross-kind").
 - **Configuration page texts without jargon.** In the French version, "LLM" is replaced by "IA"
   (AI) or "serveur d'IA" (AI server) in the labels and descriptions. The English text is unchanged.
 
