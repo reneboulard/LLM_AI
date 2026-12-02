@@ -120,7 +120,10 @@ namespace LLM_AI
                 catch (OperationCanceledException) { throw; }
                 catch (Exception ex)
                 {
-                    logger?.Warn("[LLM_AI] Favoris : échec SaveUserData pour « {0} » : {1}", item.Name, ex.Message);
+                    // ex.ToString() : le message seul masque la contrainte SQLite (clé étrangère) ;
+                    // type + id distinguent un Program EPG d'un item de bibliothèque.
+                    logger?.Warn("[LLM_AI] Favoris : échec SaveUserData pour « {0} » (type={1}, id={2}) : {3}",
+                        item.Name, item.GetType().Name, item.InternalId, ex.ToString());
                 }
             }
 
