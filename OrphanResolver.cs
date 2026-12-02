@@ -258,7 +258,7 @@ namespace LLM_AI
                 else if (!orphan) reason = truth != null ? "a des ids provider → audit" : "a déjà un id provider (non-orphelin)";
                 else if (string.IsNullOrWhiteSpace(itemName)) reason = "titre vide";
                 else reason = "ORPHELIN → à traiter";
-                _logger?.Info("[LLM_AI] OrphanIdentify : id={0} « {1} » kind={2} imdb={3} tmdb={4} tvdb={5} tags=[{6}] → {7}.",
+                _logger?.Info("[LLM_AI] [TRACE] OrphanIdentify : id={0} « {1} » kind={2} imdb={3} tmdb={4} tvdb={5} tags=[{6}] → {7}.",
                     item.Id, itemName, kind,
                     HasItemProviderId(item, "imdb") ? "oui" : "non",
                     HasItemProviderId(item, "tmdb") ? "oui" : "non",

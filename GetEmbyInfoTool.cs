@@ -1305,12 +1305,12 @@ namespace LLM_AI
 
             // Whitelists chaînes/genres (inclusion) — set vide = pas de filtre.
             var wl = LoadWhitelists();
-            if (cfg?.DebugVerbose ?? false)
+            if (LogGate.IsDebug(cfg, LogDomain.Epg))
             {
-                _logger?.Info("[LLM_AI] epg_series whitelists: channels={0} genres={1}",
+                _logger?.Info("[LLM_AI] [DEBUG] epg_series whitelists: channels={0} genres={1}",
                     wl.Channels?.Count ?? 0, wl.Genres?.Count ?? 0);
                 if (wl.Any)
-                    _logger?.Info("[LLM_AI] epg_series wl channels=[{0}] genres=[{1}]",
+                    _logger?.Info("[LLM_AI] [DEBUG] epg_series wl channels=[{0}] genres=[{1}]",
                         wl.Channels == null ? "" : string.Join(",", wl.Channels),
                         wl.Genres == null ? "" : string.Join(",", wl.Genres));
             }
@@ -1418,11 +1418,11 @@ namespace LLM_AI
             else
                 _logger?.Info("[LLM_AI] epg_series : pool filtré {0} → cap {1} retenu(s) (whitelists/flags : {2} rejeté(s), plafond {3}).",
                     kept.Count, results.Count, wlFiltered, limit);
-            if ((cfg?.DebugVerbose ?? false) && wlRejected > 0)
-                _logger?.Info("[LLM_AI] epg_series wl rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && wlRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_series wl rejetés={0}, échantillons : {1}",
                     wlRejected, string.Join(" | ", wlSamples));
-            if ((cfg?.DebugVerbose ?? false) && flagRejected > 0)
-                _logger?.Info("[LLM_AI] epg_series flags rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && flagRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_series flags rejetés={0}, échantillons : {1}",
                     flagRejected, string.Join(" | ", flagSamples));
 
             // Capture mémoire réflexive — même rôle qu'epg_tonight
@@ -1502,12 +1502,12 @@ namespace LLM_AI
 
             // Whitelists chaînes/genres (inclusion) — set vide = pas de filtre.
             var wl = LoadWhitelists();
-            if (cfg?.DebugVerbose ?? false)
+            if (LogGate.IsDebug(cfg, LogDomain.Epg))
             {
-                _logger?.Info("[LLM_AI] epg_movies whitelists: channels={0} genres={1}",
+                _logger?.Info("[LLM_AI] [DEBUG] epg_movies whitelists: channels={0} genres={1}",
                     wl.Channels?.Count ?? 0, wl.Genres?.Count ?? 0);
                 if (wl.Any)
-                    _logger?.Info("[LLM_AI] epg_movies wl channels=[{0}] genres=[{1}]",
+                    _logger?.Info("[LLM_AI] [DEBUG] epg_movies wl channels=[{0}] genres=[{1}]",
                         wl.Channels == null ? "" : string.Join(",", wl.Channels),
                         wl.Genres == null ? "" : string.Join(",", wl.Genres));
             }
@@ -1553,11 +1553,11 @@ namespace LLM_AI
                 }
                 kept.Add((p, genres));
             }
-            if ((cfg?.DebugVerbose ?? false) && wlRejected > 0)
-                _logger?.Info("[LLM_AI] epg_movies wl rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && wlRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_movies wl rejetés={0}, échantillons : {1}",
                     wlRejected, string.Join(" | ", wlSamples));
-            if ((cfg?.DebugVerbose ?? false) && flagRejected > 0)
-                _logger?.Info("[LLM_AI] epg_movies flags rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && flagRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_movies flags rejetés={0}, échantillons : {1}",
                     flagRejected, string.Join(" | ", flagSamples));
 
             // Pré-tri par pertinence, cap, puis re-tri chronologique.
@@ -1761,7 +1761,7 @@ namespace LLM_AI
             var scheduled = TimerNamesOnly();
 
             var wl = LoadWhitelists();
-            if (cfg?.DebugVerbose ?? false)
+            if (LogGate.IsDebug(cfg, LogDomain.Epg))
             {
                 _logger?.Info(uncurated
                     ? "[LLM_AI] epg_now fenêtre {0:o} → {1:o} ; AUCUNE whitelist de préférence (vue informative brute)."
@@ -1832,11 +1832,11 @@ namespace LLM_AI
                 }
                 kept.Add((p, genres, scheduled.Contains(key)));
             }
-            if ((cfg?.DebugVerbose ?? false) && wlRejected > 0)
-                _logger?.Info("[LLM_AI] epg_tonight wl rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && wlRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_tonight wl rejetés={0}, échantillons : {1}",
                     wlRejected, string.Join(" | ", wlSamples));
-            if ((cfg?.DebugVerbose ?? false) && flagRejected > 0)
-                _logger?.Info("[LLM_AI] epg_tonight flags rejetés={0}, échantillons : {1}",
+            if (LogGate.IsDebug(cfg, LogDomain.Epg) && flagRejected > 0)
+                _logger?.Info("[LLM_AI] [DEBUG] epg_tonight flags rejetés={0}, échantillons : {1}",
                     flagRejected, string.Join(" | ", flagSamples));
 
             // Anti-privation (v2.3.3) : pool curaté sous le minimum du run → on
@@ -2189,9 +2189,9 @@ namespace LLM_AI
                     Limit = 1000
                 };
                 var items = _library.GetItemsResult(gq)?.Items ?? Array.Empty<BaseItem>();
-                bool verbose = Plugin.Instance?.Configuration?.DebugVerbose ?? false;
+                bool verbose = LogGate.IsDebug(Plugin.Instance?.Configuration, LogDomain.Epg);
                 if (verbose)
-                    _logger?.Info("[LLM_AI] BuildGenreMap: {0} programmes (IsSeries={1} IsMovie={2} HasAired={3} IsKids={4} IsNews={5} IsSports={6})",
+                    _logger?.Info("[LLM_AI] [DEBUG] BuildGenreMap: {0} programmes (IsSeries={1} IsMovie={2} HasAired={3} IsKids={4} IsNews={5} IsSports={6})",
                         items.Length, gq.IsSeries, gq.IsMovie, gq.HasAired, gq.IsKids, gq.IsNews, gq.IsSports);
                 int withGenres = 0;
                 foreach (var it in items)
@@ -2204,14 +2204,14 @@ namespace LLM_AI
                     if (it.Genres != null && it.Genres.Length > 0) withGenres++;
                 }
                 if (verbose && items.Length > 0)
-                    _logger?.Info("[LLM_AI] BuildGenreMap sample: id={0} genres=[{1}] (avec genres: {2}/{3})",
+                    _logger?.Info("[LLM_AI] [DEBUG] BuildGenreMap sample: id={0} genres=[{1}] (avec genres: {2}/{3})",
                         items[0].InternalId.ToString(),
                         string.Join("/", items[0].Genres ?? Array.Empty<string>()),
                         withGenres, items.Length);
             }
             catch (Exception ex)
             {
-                _logger?.ErrorException("[LLM_AI] BuildGenreMap: {0}", ex);
+                _logger?.ErrorException("[LLM_AI] [DEBUG] BuildGenreMap: {0}", ex);
             }
             return map;
         }

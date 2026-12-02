@@ -3,7 +3,7 @@ using System;
 namespace LLM_AI
 {
     /// <summary>Niveau de détail du journal du plugin (indépendant du niveau Debug d'Emby).</summary>
-    internal enum PluginLogLevel
+    public enum PluginLogLevel
     {
         Normal = 0,
         Debug = 1,

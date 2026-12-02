@@ -228,7 +228,7 @@ namespace LLM_AI
 
             string userTmdb = I18n.ToTmdbLang(I18n.ResolveMetaLangKey(cfg, _host));
             bool dry = cfg.OrphanIdentifyDryRun;
-            bool verbose = cfg.DebugVerbose;
+            bool verbose = LogGate.IsTrace(cfg, LogDomain.Orphan);
 
             // Exclusions par titre : mêmes liste et matching que la passe 04 h. La garde
             // vit aux deux branches ci-dessous ; le filet d'import et le figeage de la

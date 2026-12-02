@@ -29,7 +29,8 @@ namespace LLM_AI
         private readonly string _geminiKey;          // clé API Google Gemini
         private readonly string _ragDirectives;
         private readonly string _workflow;           // workflow d'exécution (séries/films) injecté dans le system prompt
-        private readonly bool _verbose;              // loggue en intégral system/user prompt, itérations et résultats d'outils
+        private readonly bool _verbose;              // niveau Trace : system/user prompt, réponses et résultats d'outils en intégral
+        private readonly bool _detail;               // niveau Debug : résultats d'outils tronqués
         private readonly IJsonSerializer _json;
         private readonly ILogger _logger;
 
@@ -78,7 +79,7 @@ namespace LLM_AI
                                string workflow,
                                string ollamaCloudKey, string geminiKey,
                                IJsonSerializer json, ILogger logger,
-                               bool verbose = false,
+                               PluginLogLevel logLevel = PluginLogLevel.Normal,
                                string roleIntro = null,
                                string formatSection = null,
                                string responseLanguage = "",
@@ -95,7 +96,8 @@ namespace LLM_AI
             _geminiKey = geminiKey ?? string.Empty;
             _json = json;
             _logger = logger;
-            _verbose = verbose;
+            _verbose = logLevel >= PluginLogLevel.Trace;
+            _detail = logLevel >= PluginLogLevel.Debug;
             _roleIntro = roleIntro;
             _formatSection = formatSection;
             _responseLang = responseLanguage ?? string.Empty;
@@ -142,8 +144,8 @@ namespace LLM_AI
             var system = BuildSystemPrompt(tools, _ragDirectives, _workflow);
             if (_verbose)
             {
-                _logger?.Info("[LLM_AI] === SYSTEM PROMPT ===\n{0}", system);
-                _logger?.Info("[LLM_AI] === USER PROMPT ===\n{0}", userTask ?? string.Empty);
+                _logger?.Info("[LLM_AI] [TRACE] === SYSTEM PROMPT ===\n{0}", system);
+                _logger?.Info("[LLM_AI] [TRACE] === USER PROMPT ===\n{0}", userTask ?? string.Empty);
             }
 
             var messages = new List<LlmClient.ChatMessage>
@@ -182,8 +184,8 @@ namespace LLM_AI
             var system = BuildSystemPrompt(tools, _ragDirectives, _workflow);
             if (_verbose)
             {
-                _logger?.Info("[LLM_AI] === SYSTEM PROMPT (chat) ===\n{0}", system);
-                _logger?.Info("[LLM_AI] === USER PROMPT (chat) ===\n{0}", userTask ?? string.Empty);
+                _logger?.Info("[LLM_AI] [TRACE] === SYSTEM PROMPT (chat) ===\n{0}", system);
+                _logger?.Info("[LLM_AI] [TRACE] === USER PROMPT (chat) ===\n{0}", userTask ?? string.Empty);
             }
 
             var messages = new List<LlmClient.ChatMessage>
@@ -510,8 +512,8 @@ namespace LLM_AI
                         }
                         // On mémorise le résultat pour l'enrichissement post-boucle.
                         toolResults.Add((call.Tool, res));
-                        if (_verbose)
-                            _logger?.Info("[LLM_AI] Résultat outil {0}: {1}", call.Tool, Truncate(res, 1500));
+                        if (_detail)
+                            _logger?.Info("[LLM_AI] Résultat outil {0}: {1}", call.Tool, Truncate(res, _verbose ? 1500 : 300));
                         // Défense prompt-injection : les résultats des outils web
                         // partent au LLM encadrés <external_web_content nonce=…>
                         // (cf. WrapExternalPayload) ; la sortie BRUTE reste dans
@@ -532,7 +534,7 @@ namespace LLM_AI
                                 WrapExternalPayload(res, ExternalPayloadSource(res, tool.Name)),
                                 RelaxedJsonOpts);
                             if (_verbose)
-                                _logger?.Info("[LLM_AI] Résultat outil {0} encadré nonce: {1}",
+                                _logger?.Info("[LLM_AI] [TRACE] Résultat outil {0} encadré nonce: {1}",
                                     tool.Name, Truncate(wire, 400));
                         }
                         else

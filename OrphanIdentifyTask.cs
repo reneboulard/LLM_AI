@@ -182,9 +182,9 @@ namespace LLM_AI
             // Langue TMDB de l'usager (ResponseLanguage → langue d'affichage → legacy → en-US).
             string userTmdb = I18n.ToTmdbLang(I18n.ResolveMetaLangKey(cfg, _host));
 
-            bool verbose = cfg.DebugVerbose;
+            bool verbose = LogGate.IsTrace(cfg, LogDomain.Orphan);
             _logger?.Info("[LLM_AI] OrphanIdentify : démarrage ({0}{1}).",
-                dry ? "DRY-RUN" : "application", verbose ? ", verbose" : "");
+                dry ? "DRY-RUN" : "application", verbose ? ", trace" : "");
 
             // Vérité EPG différée pour le repli film (cross-kind) : le
             // watcher gèle l'entrée d'un épisode « couvert par l'audit de

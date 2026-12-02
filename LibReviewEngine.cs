@@ -296,7 +296,7 @@ namespace LLM_AI
             // d'une liste déjà fournie), finalArrayKey « id » + gabarit de
             // renvoi pour la réparation v2.12.0.
             var agent = new LlmAgentService(backends, null, "",
-                ollamaCloudKey, geminiKey, json, logger, cfg.DebugVerbose,
+                ollamaCloudKey, geminiKey, json, logger, LogGate.Effective(cfg, LogDomain.Llm),
                 roleIntro: ROLE_INTRO,
                 formatSection: FORMAT_SECTION,
                 responseLanguage: proseLang,

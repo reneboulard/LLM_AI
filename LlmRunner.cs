@@ -225,7 +225,7 @@ namespace LLM_AI
                 string geminiKey = ResolveKey(cfg.GeminiApiKey, "GEMINI_API_KEY");
 
                 var agent = new LlmAgentService(backends, cfg.RagDirectives, workflow,
-                    ollamaCloudKey, geminiKey, _json, _logger, cfg.DebugVerbose,
+                    ollamaCloudKey, geminiKey, _json, _logger, LogGate.Effective(cfg, LogDomain.Llm),
                     responseLanguage: I18n.ResolveProseLangName(cfg, _host));
                 var tools = BuildTools(cfg, runUser);
 
@@ -573,7 +573,7 @@ namespace LLM_AI
                 // (récence + le modèle suit le user prompt) via AppendAuditLangRequirement.
                 string langName = I18n.ResolveProseLangName(cfg, _host);
                 var agent = new LlmAgentService(backends, cfg.RagDirectives, AUDIT_WORKFLOW,
-                    ollamaCloudKey, geminiKey, _json, _logger, cfg.DebugVerbose,
+                    ollamaCloudKey, geminiKey, _json, _logger, LogGate.Effective(cfg, LogDomain.Llm),
                     AUDIT_ROLE_INTRO, "", langName);
 
                 var (reply, _) = await agent.RunAsync(
@@ -916,7 +916,7 @@ namespace LLM_AI
                     + (conversationMemory ?? "")
                     + (extraWorkflow ?? "");
                 var agent = new LlmAgentService(backends, cfg.RagDirectives, workflow,
-                    ollamaCloudKey, geminiKey, _json, _logger, cfg.DebugVerbose,
+                    ollamaCloudKey, geminiKey, _json, _logger, LogGate.Effective(cfg, LogDomain.Llm),
                     CHAT_ROLE_INTRO, "", I18n.ResolveProseLangName(cfg, _host),
                     rateLimitWaitCeiling: LlmRateLimitGate.InteractiveWaitCeiling)
                 { EditMode = editMode, PromptEditMode = promptEditMode };
@@ -1023,8 +1023,8 @@ namespace LLM_AI
             var auditTool = new SystemAuditTool(_host, _library, sessions, tasks, notifications, _users, _logger);
             string digest = await auditTool.GatherAuditDigestAsync(ct).ConfigureAwait(false);
 
-            if (cfg.DebugVerbose)
-                _logger.Info("[LLM_AI] [{0}] Digest d'audit (déterministe) :\n{1}", label, digest);
+            if (LogGate.IsTrace(cfg, LogDomain.Llm))
+                _logger.Info("[LLM_AI] [TRACE] [{0}] Digest d'audit (déterministe) :\n{1}", label, digest);
 
             // 2) Pipeline « dosé » (2026-10-01) : le rassemblement reste C# ;
             //    la synthèse se fait en passes BORNÉES — une dose par groupe de
@@ -1128,8 +1128,8 @@ namespace LLM_AI
                     _logger.Warn("[LLM_AI] [{0}] Dose « {1} » indisponible sur tous les backends ({2}) — bloc mécanique.", label, dose.Title, ex.Message);
                     block = MechanicalSectionBlock(dose.SectionNames, sections, ex);
                 }
-                if (cfg.DebugVerbose)
-                    _logger.Info("[LLM_AI] [{0}] Bloc « {1} » :\n{2}", label, dose.Title, block);
+                if (LogGate.IsTrace(cfg, LogDomain.Llm))
+                    _logger.Info("[LLM_AI] [TRACE] [{0}] Bloc « {1} » :\n{2}", label, dose.Title, block);
 
                 blocks.AppendLine("### " + dose.Title);
                 blocks.AppendLine();

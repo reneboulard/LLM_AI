@@ -560,8 +560,8 @@ namespace LLM_AI
 
             string user = I18nDirective.DoseUser(dose, langKey, nats, frs,
                 hardened, repairReasons);
-            if (_cfg?.DebugVerbose ?? false)
-                _logger?.Info("[LLM_AI] I18n génération (verbose) — dose {0}\n=== SYSTEM ===\n{1}\n=== USER ===\n{2}",
+            if (LogGate.IsTrace(_cfg, LogDomain.General))
+                _logger?.Info("[LLM_AI] [TRACE] I18n génération — dose {0}\n=== SYSTEM ===\n{1}\n=== USER ===\n{2}",
                     dose.Name, system, user);
             string raw;
             int backendIdx;
