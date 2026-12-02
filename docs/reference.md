@@ -235,7 +235,7 @@ redémarrage.
   l'en-tête de la ligne : OK + latence ou message d'échec.
 - **Boutons « Tester » TMDB / TVDB / SearXNG** (`POST /Plugins/LLMAI/TestTmdb`,
   `TestTvdb`, `TestSearxng`, admin-only) : sondes de connexion réelles sous chaque
-  champ de la section « Clés API ». TMDB : `/3/configuration` (valide la clé sans
+  champ de la zone « Services d'information ». TMDB : `/3/configuration` (valide la clé sans
   consommer de quota) ; TVDB : le vrai `POST /v4/login` (l'authentification EST la
   validation — token obtenu, valide ~23 h) ; SearXNG : recherche JSON réelle sur
   l'URL **telle qu'éditée** (testable avant enregistrement — le 403 d'un
@@ -953,7 +953,7 @@ plugin). Détail complet : [Traduction IA des genres EPG (GenreCleaner)](#traduc
 
 ### Chat LLM (admin)
 
-- (v2.9.0 : plus de `ChatEnabled` — le chat vit dans l'onglet **💬 Chat en direct**
+- (v2.9.0 : plus de `ChatEnabled` — le chat vit dans l'onglet **💬 Direct**
   de la page de config, qui est admin-only comme la page elle-même.)
 - `ChatMemoryEnabled` (bool, défaut `false` — opt-in) — mémoire de conversation du
   chat : sessions persistées, résumé paresseux, bouton « Reprendre ». Voir
@@ -2411,7 +2411,7 @@ seule de la config de l'autre plugin, jamais une écriture.
 
 ## Chat LLM (admin)
 
-Onglet **« 💬 Chat en direct »** de la page de configuration (v2.9.0 — la page
+Onglet **« 💬 Direct »** (chat en direct) de la page de configuration (v2.9.0 — la page
 autonome « LLM_AI Chat » du menu Serveur a été supprimée ; le chat est embarqué dans
 la config, hors du formulaire) : conversation multi-tours **plein cadre** avec
 l'agent LLM — les mêmes outils que la tâche planifiée (`get_emby_info`,
@@ -3149,7 +3149,7 @@ utilisable.
 
 ## Gestion bibliothèque (évaluation IA des suppressions)
 
-Nouvel onglet **« Gestion bibliothèque »** de la page de configuration
+Nouvel onglet **« Bibliothèque »** (gestion de la bibliothèque) de la page de configuration
 (admin-only). Le LLM évalue la bibliothèque et **classe chaque candidat en
 trois sections** — ❌ à supprimer, ⚠️ peut être supprimé, ✅ à conserver —
 affichées sous forme de cartes groupées par section, chacune introduite par un

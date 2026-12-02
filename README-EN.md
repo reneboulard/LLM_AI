@@ -149,10 +149,10 @@ decides nothing sensitive without your approval.**
 
 On the configuration page, three steps are enough to get started:
 
-1. **Add an AI service** ("LLM servers" section): choose Ollama (online or at home) or
+1. **Add an AI service** ("AI servers and keys" area): choose Ollama (online or at home) or
    Gemini, paste your key if the service needs one, then click **Test**. You can add
    several: the highest priority is used first, the others act as backups.
-2. **(Optional) Add your TMDB key** under "API keys", then **Test**.
+2. **(Optional) Add your TMDB key** under "Information services", then **Test**.
 3. **Save**, then open the **Recommendations** page from Emby's menu. The first
    suggestions arrive after the scheduled task runs for the first time, or right away
    with the refresh button.
@@ -201,7 +201,7 @@ viewing period"** setting (for example `17:00-23:00`): outside it, the plugin do
 call the AI and simply shows the last selection. Leave it empty to keep it always on.
 
 ### The chat
-The **Live chat** tab of the configuration page (administrators only) lets you talk with
+The **💬 Live** tab (live chat) of the configuration page (administrators only) lets you talk with
 the assistant: explore the library, plan an evening, ask why it suggested a title. For
 any action that changes something, it shows you a card to approve. A menu lets you try one specific AI from your configuration first,
 for the length of the conversation; otherwise the configuration order applies.
@@ -222,7 +222,7 @@ then **locks** the entry so Emby does not overwrite it. A catch-up pass runs eve
 4 am. An "Excluded titles" field lets you ignore some shows.
 
 ### Library management
-The **Library management** tab sorts your movies and series into three groups: to delete,
+The **Library** tab (library management) sorts your movies and series into three groups: to delete,
 could be deleted, to keep, with the reason and the space freed. **Nothing is deleted
 without your click** on "Delete"; Emby then does the deletion. "Keep" stops the title from
 coming back.

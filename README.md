@@ -156,11 +156,11 @@ conservés.
 
 Dans la page de configuration, trois étapes suffisent pour commencer :
 
-1. **Ajoutez un service d'IA** (section « Serveurs LLM ») : choisissez Ollama (en ligne ou
+1. **Ajoutez un service d'IA** (zone « Serveurs et clés de l'IA ») : choisissez Ollama (en ligne ou
    chez vous) ou Gemini, collez votre clé si le service en demande une, puis cliquez sur
    **Tester**. Vous pouvez en ajouter plusieurs : celui de plus haute priorité est utilisé
    en premier, les autres servent de secours.
-2. **(Facultatif) Ajoutez votre clé TMDB** dans « Clés API », puis **Tester**.
+2. **(Facultatif) Ajoutez votre clé TMDB** dans « Services d'information », puis **Tester**.
 3. **Enregistrez**, puis ouvrez la page **Recommandations** dans le menu d'Emby. Les
    premières suggestions arrivent après le premier passage de la tâche planifiée, ou
    tout de suite avec le bouton de rafraîchissement.
@@ -211,7 +211,7 @@ n'appelle pas l'IA et montre simplement la dernière sélection. Laissez vide po
 soit toujours actif.
 
 ### Le chat
-L'onglet **Chat en direct** de la page de configuration (réservé aux administrateurs)
+L'onglet **💬 Direct** (chat en direct) de la page de configuration (réservé aux administrateurs)
 permet de discuter avec l'assistant : explorer la bibliothèque, préparer une soirée,
 demander pourquoi il a suggéré un titre. Pour toute action qui modifie quelque chose, il
 vous montre une carte à approuver. Un menu permet d'essayer en premier une IA précise
@@ -236,7 +236,7 @@ rattrapage a lieu chaque nuit à 4 h. Un champ « Titres exclus » permet d'igno
 émissions.
 
 ### La gestion de bibliothèque
-L'onglet **Gestion bibliothèque** classe vos films et séries en trois groupes : à
+L'onglet **Bibliothèque** (gestion de la bibliothèque) classe vos films et séries en trois groupes : à
 supprimer, peut être supprimé, à conserver, avec la raison et l'espace libéré. **Rien
 n'est supprimé sans votre clic** sur « Effacer » ; c'est alors Emby qui supprime.
 « Conserver » vous évite de revoir le titre.

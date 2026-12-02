@@ -232,7 +232,7 @@ is re-read on every pass: a change applies without restarting.
   latency or failure message.
 - **TMDB / TVDB / SearXNG "Test" buttons** (`POST /Plugins/LLMAI/TestTmdb`,
   `TestTvdb`, `TestSearxng`, admin-only): real connection probes under each field of
-  the "API keys" section. TMDB: `/3/configuration` (validates the key without
+  the "Information services" area. TMDB: `/3/configuration` (validates the key without
   consuming search quota); TVDB: the tool's real `POST /v4/login` (authentication IS
   the validation — token obtained, valid ~23 h); SearXNG: a real JSON search against
   the URL **as edited** (testable before saving — a 403 from a disabled
@@ -928,7 +928,7 @@ modify another plugin's config). Full details:
 
 ### LLM chat (admin)
 
-- (v2.9.0: no more `ChatEnabled` — the chat lives in the **💬 Live chat** tab of the
+- (v2.9.0: no more `ChatEnabled` — the chat lives in the **💬 Live** tab of the
   config page, which is admin-only like the page itself.)
 - `ChatMemoryEnabled` (bool, default `false` — opt-in) — chat conversation memory:
   persisted sessions, lazy summarization, "Resume" button. See
@@ -2330,7 +2330,7 @@ never a write.
 
 ## LLM chat (admin)
 
-The **"💬 Live chat"** tab of the configuration page (v2.9.0 — the standalone
+The **"💬 Live"** tab (live chat) of the configuration page (v2.9.0 — the standalone
 "LLM_AI Chat" page in the Server menu was removed; the chat is now embedded in the
 config page, outside the form): a **full-frame** multi-turn conversation with the LLM
 agent — the same tools as the scheduled task (`get_emby_info`, `tmdb_lookup`,

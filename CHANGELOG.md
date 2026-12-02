@@ -30,6 +30,12 @@ Version centrée sur le journal d'Emby : vous choisissez maintenant la quantité
 - **Échec d'un favori : message complet.** Quand un favori « À regarder ce soir » ne peut pas
   être enregistré, le journal indique maintenant le type et l'identifiant de l'élément ainsi
   que la cause complète.
+- **Page de configuration plus lisible.** Les onglets ont des titres courts (« IA & services »,
+  « Guide TV », « Direct », « Bibliothèque »…) pour tenir sur une seule ligne ; une infobulle
+  donne le nom complet. Le volet « IA & services » est découpé en quatre zones de couleur :
+  serveurs et clés de l'IA (jaune), services d'information (vert), instructions de l'IA et
+  tâches planifiées (mauve) et journal du plugin (bleu). Les clés Ollama et Gemini se trouvent
+  maintenant avec les serveurs.
 
 ### Corrigé
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse finale de l'IA oublie des
@@ -55,6 +61,11 @@ This release is about Emby's log: you now choose how much detail the plugin writ
   every night.
 - **Failed favorite: full message.** When an "À regarder ce soir" favorite cannot be saved,
   the log now shows the item's type and identifier and the complete cause.
+- **Clearer configuration page.** Tabs have short titles ("AI & services", "TV guide",
+  "Live", "Library"…) so they fit on a single line; a tooltip shows the full name. The
+  "AI & services" tab is split into four colored areas: AI servers and keys (yellow),
+  information services (green), AI instructions and scheduled tasks (purple) and plugin log
+  (blue). The Ollama and Gemini keys now sit with the servers.
 
 ### Fixed
 - **AI replies repaired more often.** When the AI's final reply forgets commas between

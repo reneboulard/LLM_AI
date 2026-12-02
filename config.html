@@ -267,6 +267,25 @@
             .LLMAIConfigPage .tab-pane.active {
                 display: block;
             }
+            /* Zones colorées du volet « IA & services » : le titre (h3, frère du corps — les
+               onglets se découpent sur les h3) et le corps partagent teinte et liseré. */
+            .LLMAIConfigPage .zoneHead {
+                margin: 1.4em 0 0;
+                padding: 0.55em 0.9em;
+                border-left: 4px solid var(--zone-accent);
+                border-radius: 8px 8px 0 0;
+                background: var(--zone-bg);
+            }
+            .LLMAIConfigPage .zoneBody {
+                padding: 0.6em 0.9em 0.9em;
+                border-left: 4px solid var(--zone-accent);
+                border-radius: 0 0 8px 8px;
+                background: var(--zone-bg);
+            }
+            .LLMAIConfigPage .zone-ai     { --zone-bg: #fff8e1; --zone-accent: #f2b705; }
+            .LLMAIConfigPage .zone-svc    { --zone-bg: #e8f5e9; --zone-accent: #43a047; }
+            .LLMAIConfigPage .zone-prompt { --zone-bg: #f3e8fd; --zone-accent: #8e44ad; }
+            .LLMAIConfigPage .zone-log    { --zone-bg: #e3f2fd; --zone-accent: #1e88e5; }
             @keyframes llmaiFadeIn {
                 from { opacity: 0; transform: translateY(4px); }
                 to { opacity: 1; transform: none; }
@@ -646,7 +665,8 @@
                              un seul <form> couvre tous les panneaux. -->
                         <div id="tabNavAnchor"></div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.2em;" data-i18n="cfg.backends.h">Serveurs LLM (repli par priorité)</h3>
+                        <h3 class="sectionTitle zoneHead zone-ai" data-i18n="cfg.backends.h">Serveurs et clés de l'IA (repli par priorité)</h3>
+                        <div class="zoneBody zone-ai">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.backends.desc">
                             Ajoutez un ou plusieurs serveurs LLM — Ollama (local ou cloud) ou Google
                             Gemini. Chaque LLM a une priorité (1 = essayé en premier) et peut être activé
@@ -701,6 +721,22 @@
                                 de films et de séries, les noms de chaînes et les champs techniques
                                 restent inchangés pour garantir leur exactitude.
                             </div>
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="password" id="txtOllamaApiKey"
+                                   label="Clé API Ollama (cloud et recherche web)"
+                                   data-i18n-label="cfg.ollama.label"
+                                   placeholder="ollama.com API key" />
+                            <div class="fieldDescription" data-i18n-html="cfg.ollama.desc">Clé ollama.com, utilisée pour Ollama cloud et la recherche web. À défaut, la variable d'environnement OLLAMA_API_KEY est utilisée. Vide = Ollama cloud désactivé.</div>
+                        </div>
+
+                        <div class="inputContainer">
+                            <input is="emby-input" type="password" id="txtGeminiApiKey"
+                                   label="Clé API Google Gemini"
+                                   data-i18n-label="cfg.gemini.label"
+                                   placeholder="AIza... API key" />
+                            <div class="fieldDescription" data-i18n-html="cfg.gemini.desc">Clé Google AI Studio, utilisée pour le serveur Gemini. À défaut, la variable d'environnement GEMINI_API_KEY est utilisée. Vide = Gemini désactivé.</div>
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.filters.h">Filtres de l'analyse du guide TV (tâche recommandations)</h3>
@@ -792,7 +828,8 @@
                             <div id="genreApplyResult" class="fieldDescription" style="display:none;"></div>
                         </div>
 
-                        <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.apikeys.h">Clés API — services externes</h3>
+                        <h3 class="sectionTitle zoneHead zone-svc" data-i18n="cfg.apikeys.h">Services d'information (films, séries, web)</h3>
+                        <div class="zoneBody zone-svc">
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.apikeys.desc">Clés des services web auxquels l'extension peut faire appel. Un champ vide désactive le service correspondant : le LLM ne le voit plus.</div>
 
                         <div class="inputContainer">
@@ -846,14 +883,6 @@
                         </div>
 
                         <div class="inputContainer">
-                            <input is="emby-input" type="password" id="txtOllamaApiKey"
-                                   label="Clé API Ollama (cloud et recherche web)"
-                                   data-i18n-label="cfg.ollama.label"
-                                   placeholder="ollama.com API key" />
-                            <div class="fieldDescription" data-i18n-html="cfg.ollama.desc">Clé ollama.com, utilisée pour Ollama cloud et la recherche web. À défaut, la variable d'environnement OLLAMA_API_KEY est utilisée. Vide = Ollama cloud désactivé.</div>
-                        </div>
-
-                        <div class="inputContainer">
                             <input is="emby-input" type="text" id="txtSearXngUrl"
                                    label="URL SearXNG (recherche web — optionnel)"
                                    data-i18n-label="cfg.searxng.label"
@@ -901,14 +930,6 @@
                         </div>
 
                         <div class="inputContainer">
-                            <input is="emby-input" type="password" id="txtGeminiApiKey"
-                                   label="Clé API Google Gemini"
-                                   data-i18n-label="cfg.gemini.label"
-                                   placeholder="AIza... API key" />
-                            <div class="fieldDescription" data-i18n-html="cfg.gemini.desc">Clé Google AI Studio, utilisée pour le serveur Gemini. À défaut, la variable d'environnement GEMINI_API_KEY est utilisée. Vide = Gemini désactivé.</div>
-                        </div>
-
-                        <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtNewReleaseSources"
                                       label="Sources nouveautés web"
                                       data-i18n-label="cfg.newreleases.label"
@@ -932,7 +953,10 @@
                             <div id="newReleaseTestResult" class="fieldDescription backendTestResult"
                                  style="display:none;white-space:pre-wrap;"></div>
                         </div>
+                        </div>
 
+                        <h3 class="sectionTitle zoneHead zone-prompt" data-i18n="cfg.prompts.h">Instructions de l'IA et tâches planifiées</h3>
+                        <div class="zoneBody zone-prompt">
                         <div class="inputContainer">
                             <textarea is="emby-textarea" id="txtRagDirectives"
                                       label="Prompt système (directives de l'agent)"
@@ -944,48 +968,6 @@
                                 Réinitialiser
                             </button>
                             <div class="fieldDescription" data-i18n-html="cfg.rag.desc">Instructions envoyées au LLM au début de chaque appel.</div>
-                        </div>
-
-                        <div class="selectContainer">
-                            <select is="emby-select" id="selLogLevel" label="Niveau du journal du plugin" data-i18n-label="cfg.log.level">
-                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
-                            </select>
-                        </div>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.desc">
-                            Normal : bilans, avertissements et erreurs. Détaillé (Debug) : ajoute les
-                            détails de décision. Très détaillé (Trace) : écrit aussi les prompts et réponses complets du LLM et le
-                            détail de chaque élément traité (journal volumineux, contenu sensible) — à
-                            activer ponctuellement.
-                        </div>
-                        <div class="selectContainer">
-                            <select is="emby-select" id="selLogLevelLlm" label="Surcharge — agent LLM" data-i18n-label="cfg.log.llm">
-                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
-                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
-                            </select>
-                        </div>
-                        <div class="selectContainer">
-                            <select is="emby-select" id="selLogLevelOrphan" label="Surcharge — identification des enregistrements" data-i18n-label="cfg.log.orphan">
-                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
-                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
-                            </select>
-                        </div>
-                        <div class="selectContainer">
-                            <select is="emby-select" id="selLogLevelEpg" label="Surcharge — guide TV" data-i18n-label="cfg.log.epg">
-                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
-                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
-                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
-                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
-                            </select>
-                        </div>
-                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.domains.desc">
-                            Les surcharges permettent, par exemple, de garder les prompts du LLM en « Très détaillé »
-                            tout en laissant le reste en Normal.
                         </div>
 
                         <div class="inputContainer">
@@ -1045,6 +1027,52 @@
                                 au LLM. Un titre par ligne. Le bouton « Oublier » de la page
                                 Recommandations y ajoute aussi des titres.
                             </div>
+                        </div>
+                        </div>
+
+                        <h3 class="sectionTitle zoneHead zone-log" data-i18n="cfg.logzone.h">Journal du plugin</h3>
+                        <div class="zoneBody zone-log">
+                        <div class="selectContainer">
+                            <select is="emby-select" id="selLogLevel" label="Niveau du journal du plugin" data-i18n-label="cfg.log.level">
+                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
+                            </select>
+                        </div>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.desc">
+                            Normal : bilans, avertissements et erreurs. Détaillé (Debug) : ajoute les
+                            détails de décision. Très détaillé (Trace) : écrit aussi les prompts et réponses complets du LLM et le
+                            détail de chaque élément traité (journal volumineux, contenu sensible) — à
+                            activer ponctuellement.
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="selLogLevelLlm" label="Surcharge — agent LLM" data-i18n-label="cfg.log.llm">
+                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
+                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
+                            </select>
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="selLogLevelOrphan" label="Surcharge — identification des enregistrements" data-i18n-label="cfg.log.orphan">
+                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
+                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
+                            </select>
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="selLogLevelEpg" label="Surcharge — guide TV" data-i18n-label="cfg.log.epg">
+                                <option value="" data-i18n="cfg.log.inherit">Hériter du niveau global</option>
+                                <option value="normal" data-i18n="cfg.log.normal">Normal</option>
+                                <option value="debug" data-i18n="cfg.log.debug">Détaillé (Debug)</option>
+                                <option value="trace" data-i18n="cfg.log.trace">Très détaillé (Trace)</option>
+                            </select>
+                        </div>
+                        <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.log.domains.desc">
+                            Les surcharges permettent, par exemple, de garder les prompts du LLM en « Très détaillé »
+                            tout en laissant le reste en Normal.
+                        </div>
                         </div>
 
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.tonight.h">À regarder ce soir (recommandation personnalisée par usager)</h3>
@@ -2005,7 +2033,7 @@
                         <h3 class="sectionTitle" style="margin-top:1.5em;" data-i18n="cfg.chat.h">Chat avec l'assistant IA</h3>
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.desc">
                             Conversation multi-tours avec l'agent LLM, dans l'onglet
-                            « 💬 Chat en direct » de cette page. Il dispose de tous les outils de l'extension (guide TV, bibliothèque, TMDB/TVDB, recherche web, nouveautés
+                            « 💬 Direct » de cette page. Il dispose de tous les outils de l'extension (guide TV, bibliothèque, TMDB/TVDB, recherche web, nouveautés
                             web, audit système) et suit les priorités de serveurs LLM configurées
                             ci-dessus. L'historique est maintenu par la page ; la directive et la
                             documentation des outils sont envoyées au LLM une seule fois, au début
@@ -2013,7 +2041,7 @@
                         </div>
 
                         <div class="fieldDescription" style="margin-bottom:0.8em;" data-i18n-html="cfg.chat.live.desc">
-                            L'onglet « 💬 Chat en direct » (à droite de celui-ci) embarque la
+                            L'onglet « 💬 Direct » (à droite de celui-ci) embarque la
                             conversation interactive : chaque question déclenche un tour LLM.
                         </div>
 

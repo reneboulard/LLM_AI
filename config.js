@@ -781,7 +781,7 @@ define(["loading"], function (loading) {
     // du groupe. Un h3 hors de tout groupe (ex. la sous-section « fiche
     // mémoire » cfg.memory.cardview.h) reste rattaché au groupe courant.
     var TAB_GROUPS = [
-        { id: "tab-llm",     i18n: "cfg.tab.llm",     heads: ["cfg.backends.h", "cfg.apikeys.h"] },
+        { id: "tab-llm",     i18n: "cfg.tab.llm",     heads: ["cfg.backends.h", "cfg.apikeys.h", "cfg.prompts.h", "cfg.logzone.h"] },
         { id: "tab-guide",   i18n: "cfg.tab.guide",   heads: ["cfg.filters.h", "cfg.gtx.h", "cfg.feedback.h", "cfg.autoprog.h"] },
         { id: "tab-tonight", i18n: "cfg.tab.tonight", heads: ["cfg.tonight.h"] },
         { id: "tab-media",   i18n: "cfg.tab.media",   heads: ["cfg.notifs.h", "cfg.strmlib.h", "cfg.orphan.h", "cfg.crosskind.h"] },
@@ -890,6 +890,9 @@ define(["loading"], function (loading) {
             b.setAttribute("aria-selected", "false");
             b.tabIndex = -1;
             b.textContent = i18n.t(g.i18n);
+            // Titres courts (une seule ligne) : l'infobulle donne le nom complet quand elle existe.
+            var tip = i18n.t(g.i18n + ".tip");
+            if (tip && tip !== g.i18n + ".tip") b.title = tip;
             var badge = document.createElement("span");
             badge.className = "tab-badge";
             badge.textContent = "●";
