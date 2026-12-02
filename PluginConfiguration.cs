@@ -371,13 +371,27 @@ namespace LLM_AI
         public int MaxMovieBatch { get; set; } = 30;
 
         /// <summary>
-        /// Active la journalisation verbeuse de l'agent dans le journal Emby :
-        /// system prompt complet, prompt utilisateur complet, réponse complète
-        /// de chaque itération et chaque résultat d'outil réinjecté. Désactivé
-        /// par défaut (évite de gonfler le journal) — à activer ponctuellement
-        /// pour comprendre ce que voit le LLM.
+        /// Ancienne case de verbosité, conservée pour relire les configurations existantes :
+        /// sans <see cref="LogLevel"/>, <c>true</c> équivaut à « trace » partout
+        /// (<see cref="LogGate.Effective"/>).
         /// </summary>
         public bool DebugVerbose { get; set; } = false;
+
+        /// <summary>
+        /// Niveau de détail du journal du plugin : « normal », « debug » ou « trace ».
+        /// Vide = non défini (retombe sur <see cref="DebugVerbose"/>). « trace » écrit les prompts
+        /// et réponses complets du LLM ; à activer ponctuellement (journal volumineux, contenu sensible).
+        /// </summary>
+        public string LogLevel { get; set; } = "";
+
+        /// <summary>Surcharge du niveau pour l'agent LLM ; vide = hériter de <see cref="LogLevel"/>.</summary>
+        public string LogLevelLlm { get; set; } = "";
+
+        /// <summary>Surcharge du niveau pour l'identification et l'audit des enregistrements ; vide = hériter.</summary>
+        public string LogLevelOrphan { get; set; } = "";
+
+        /// <summary>Surcharge du niveau pour les filtres du guide TV ; vide = hériter.</summary>
+        public string LogLevelEpg { get; set; } = "";
 
         /// <summary>
         /// Dernière liste de recommandations produite par l'agent (JSON tel que
