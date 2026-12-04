@@ -988,6 +988,13 @@ namespace LLM_AI
             // « \rightarrow » dégradé par un décodage JSON devient « \r » + « ightarrow »
             // (backslash disparu, CR isolé = déchet). Retrait AVANT les mappings.
             string s = text.Replace("\r\n", "\n").Replace("\r", "");
+            // Modèle qui double-échappe son JSON : « Enqu\u00EAte » arrive littéral.
+            // Contrôles (< 0x20) exclus ; les paires de substitution se recomposent seules.
+            s = Regex.Replace(s, @"\\u([0-9a-fA-F]{4})", m =>
+            {
+                int cp = Convert.ToInt32(m.Groups[1].Value, 16);
+                return cp < 0x20 ? m.Value : ((char)cp).ToString();
+            });
             s = Regex.Replace(s, @"\\(?:longrightarrow|Longrightarrow)\b", "→");
             s = Regex.Replace(s, @"\\(?:rightarrow|to)\b", "→");
             s = Regex.Replace(s, @"\\Rightarrow\b", "⇒");

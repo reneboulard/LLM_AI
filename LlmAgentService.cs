@@ -539,7 +539,7 @@ namespace LLM_AI
                         }
                         else
                         {
-                            wire = res;
+                            wire = UnescapeNonAsciiJson(res);
                         }
                         sb.Append("{\"tool\":\"").Append(JsonEscape(call.Tool)).Append("\",\"result\":")
                           .Append(wire).Append('}');
@@ -619,6 +619,25 @@ namespace LLM_AI
         /// casse et espaces indifférents) présent DANS un payload — neutralisé.</summary>
         private static readonly Regex s_rxDelimiter = new Regex(
             @"</?\s*external_web_content", RegexOptions.IgnoreCase, RegexTimeout);
+
+        /// <summary>
+        /// Ré-émet un résultat d'outil JSON avec les caractères non-ASCII en clair
+        /// (« t\u00E9l\u00E9 » → « télé ») : l'encodeur .NET par défaut les échappe, et un
+        /// petit modèle recopie alors les « \uXXXX » tels quels dans sa réponse
+        /// (titres de guide). Ne touche que les payloads qui en contiennent ; JSON
+        /// invalide ou erreur : texte d'origine, ne lève jamais.
+        /// </summary>
+        internal static string UnescapeNonAsciiJson(string json)
+        {
+            if (string.IsNullOrEmpty(json) || !Regex.IsMatch(json, @"\\u[0-9a-fA-F]{4}"))
+                return json;
+            try
+            {
+                using (var doc = JsonDocument.Parse(json))
+                    return JsonSerializer.Serialize(doc.RootElement, RelaxedJsonOpts);
+            }
+            catch { return json; }
+        }
 
         private static bool IsUntrustedTool(string name) =>
             !string.IsNullOrEmpty(name) && s_untrustedTools.Contains(name);
