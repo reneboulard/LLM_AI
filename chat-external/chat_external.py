@@ -608,6 +608,9 @@ PAGE_HTML = r"""<!doctype html>
   }
   #mic.rec { background: #a33; border-color: #a33; animation: pulse 1.2s infinite; }
   @keyframes pulse { 50% { opacity: .55; } }
+  .msg.bot.thinking { color: var(--muted); font-style: italic;
+                      animation: thinkpulse 1.8s ease-in-out infinite; }
+  @keyframes thinkpulse { 50% { opacity: .35; } }
   #toast {
     position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
     background: var(--panel2); border: 1px solid var(--accent); color: var(--text);
@@ -786,6 +789,22 @@ function renderMd(src) {
   return html;
 }
 
+// Bulle « l'IA réfléchit… » : posée à l'envoi, retirée à l'arrivée de la
+// réponse (ou de l'erreur) pour que celle-ci prenne sa place en bas du fil.
+var waitBubble = null;
+function showWait() {
+  clearWait();
+  waitBubble = document.createElement("div");
+  waitBubble.className = "msg bot thinking";
+  waitBubble.textContent = L("ext.thinking", "L'IA réfléchit…");
+  $("msgs").appendChild(waitBubble);
+  scrollDown();
+}
+function clearWait() {
+  if (waitBubble && waitBubble.parentNode) { waitBubble.parentNode.removeChild(waitBubble); }
+  waitBubble = null;
+}
+
 function addBubble(role, text, isErr) {
   var div = document.createElement("div");
   div.className = "msg " + (role === "user" ? "user" : "bot" + (isErr ? " err" : ""));
@@ -931,6 +950,7 @@ function enterChat(name) {
 }
 
 function showLogin() {
+  clearWait();
   user = ""; chatHistory = []; session = "";
   $("chat").style.display = "none";
   $("login").style.display = "flex";
@@ -956,10 +976,12 @@ function send(ev) {
   $("sbtn").disabled = true;
   $("in").value = "";
   addBubble("user", text);
+  showWait();
   var outgoing = chatHistory.concat([{ role: "user", content: text }]);
   api("/api/chat", { message: text, history: chatHistory, session: session,
       tts: autoTts },
       function (d) {
+        clearWait();
         busy = false;
         $("sbtn").disabled = false;
         if (d.error) {

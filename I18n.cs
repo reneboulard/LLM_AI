@@ -1174,6 +1174,7 @@ namespace LLM_AI
                     ["ext.hello"] = "Hello {0}! Ask me about your media library, what's on tonight, or request a suggestion. 🎬",
                     ["ext.newsession"] = "New conversation. How can I help? 🎬",
                     ["ext.reply.empty"] = "(empty reply)",
+                    ["ext.thinking"] = "The AI is thinking…",
                     ["ext.err.srvdown"] = "Server unreachable.",
                     ["ext.tts.none"] = "⚠️ Nothing to read in this reply.",
                     ["ext.tts.auto.on"] = "🔊 Auto-read enabled.",
