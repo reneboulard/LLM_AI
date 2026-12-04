@@ -273,11 +273,13 @@ namespace LLM_AI
             int limit = OptInt(args, "limit", 20);
             int offset = OptInt(args, "offset", 0);
             string genre = OptString(args, "genre");
-            string search = OptString(args, "search");
+            // « query » est le nom documenté pour find/global_search : le modèle le
+            // reporte ici, et il était ignoré (liste complète sans rapport).
+            string search = OptString(args, "search") ?? OptString(args, "query");
             string sortBy = (OptString(args, "sort_by") ?? "recent").ToLowerInvariant();
             double? minRating = OptDouble(args, "min_rating");
 
-            // date_played exige IUserDataManager (non injecté, cf. ToFindResult) :
+            // date_played n'est servi que par find (tri SQL + dates de visionnage) :
             // on substitue recent ET on le dit via une note (pas un Err, qui
             // déclencherait un retry lent) — sinon le modèle prend des ajouts
             // pour des visionnages (v2.20.2).
@@ -325,7 +327,12 @@ namespace LLM_AI
             });
 
             // note absente du JSON quand null (WhenWritingNull).
-            return JsonSerializer.Serialize(new { total = items.Length, results = proj, note = sortNote }, s_json);
+            return JsonSerializer.Serialize(new
+            {
+                total = items.Length,
+                results = proj,
+                note = JoinNotes(sortNote, IgnoredArgsNote(args, s_libraryArgs))
+            }, s_json);
         }
 
         private string GlobalSearch(JsonElement args)
@@ -698,7 +705,8 @@ namespace LLM_AI
         ///   par Classification Mapper) : normalisation via
         ///   <see cref="ClassificationMap.Normalize"/> des deux côtés.</item>
         /// </list>
-        /// <c>source</c> : library | epg | both (défaut both). En « both »,
+        /// <c>source</c> : library | epg | both (défaut both, sauf tri explicite
+        /// recent/date_played — cf. <see cref="ResolveFindSource"/>). En « both »,
         /// dédup par titre normalisé — l'item bibliothèque gagne ; en « epg »
         /// seul, les programmes dont le titre est possédé restent avec
         /// <c>owned=true</c> (informatif, non exclusif : on cherche, on ne
@@ -708,15 +716,10 @@ namespace LLM_AI
         {
             int limit = Math.Max(1, OptInt(args, "limit", 20));
             int offset = OptInt(args, "offset", 0);
-            string sortBy = (OptString(args, "sort_by") ?? "recent").ToLowerInvariant();
-
-            // « recent » et « date_played » sont des concepts BIBLIOTHÈQUE : le
-            // défaut « both » y noierait les films parmi les programmes EPG.
-            // Seulement si source n'est pas précisée (source=both explicite honorée).
-            string source = OptString(args, "source")?.ToLowerInvariant();
-            if (source == null && (sortBy == "recent" || sortBy == "date_played"))
-                source = "library";
-            source ??= "both";
+            string sortExplicit = OptString(args, "sort_by")?.Trim().ToLowerInvariant();
+            if (sortExplicit == "") sortExplicit = null;
+            string sortBy = sortExplicit ?? "recent";
+            string source = ResolveFindSource(OptString(args, "source"), sortExplicit);
             if (source != "library" && source != "epg" && source != "both")
                 return Err($"source inconnue : {source} (library | epg | both)");
             var genreSet = NormGenreSet(OptStringArray(args, "genres") ?? Array.Empty<string>());
@@ -735,13 +738,53 @@ namespace LLM_AI
             User user = null;
             if (userDependent)
             {
-                user = ResolveUser(OptString(args, "user"));
+                string requestedUser = OptString(args, "user");
+                if (ParentalUser != null)
+                {
+                    // Chat externe : vus/favoris/visionnages = ceux de l'usager connecté
+                    // (même règle que genre_stats) — sans cela, « user » absent donnait
+                    // le PREMIER usager du serveur et un nom permettait de lire un autre
+                    // profil.
+                    string refusal = ForeignUserRefusal(requestedUser, ParentalUser.Name);
+                    if (refusal != null) return Err(refusal);
+                    user = ParentalUser;
+                }
+                else
+                    user = ResolveUser(requestedUser);
                 if (user == null) return Err("usager introuvable (paramètre 'user' invalide)");
                 _logger?.Info("[LLM_AI] find : contexte usager={0} (watched={1} favorites={2} date_played={3})",
                     user.Name, watched, favs, byDatePlayed);
             }
 
+            // « type » (singulier, forme de library) est repris par le modèle : sans
+            // alias le filtre était ignoré et find renvoyait des séries pour « episode ».
+            // Dates de visionnage : résolues par l'hôte (pas d'argument de
+            // constructeur, cf. ClientCommandTool) et seulement avec un contexte usager.
+            var userData = user != null ? ResolveUserData() : null;
+            // Une date par item, calculée une fois (tri puis projection) ; les séries
+            // sont résolues par leurs épisodes, bornées par un garde-fou (une
+            // requête d'épisodes par série, sur un tri sans terme de recherche).
+            var lastPlayedCache = new Dictionary<long, DateTimeOffset?>();
+            int seriesLookups = 0;
+            bool PlayedOf(BaseItem it)
+            {
+                try { return userData?.GetUserData(user, it)?.Played ?? false; }
+                catch { return false; }
+            }
+            DateTimeOffset? LastPlayedOf(BaseItem it)
+            {
+                if (it == null) return null;
+                if (lastPlayedCache.TryGetValue(it.InternalId, out var hit)) return hit;
+                bool isSeries = it is MediaBrowser.Controller.Entities.TV.Series;
+                bool lookup = !isSeries || ++seriesLookups <= MaxSeriesLastPlayedLookups;
+                var v = LastPlayedLocal(userData, user, it, lookup);
+                lastPlayedCache[it.InternalId] = v;
+                return v;
+            }
+
             var types = OptStringArray(args, "types");
+            if ((types == null || types.Length == 0) && !string.IsNullOrWhiteSpace(OptString(args, "type")))
+                types = new[] { OptString(args, "type").Trim() };
 
             // --- Jambe bibliothèque ------------------------------------------
             var libMatches = new List<FindResult>();
@@ -775,11 +818,11 @@ namespace LLM_AI
 
                 if (byDatePlayed)
                 {
-                    // DatePlayed n'existe que côté SQL (UserData) : le tri passe
-                    // par la query (précédent RecoAnalysisTask), la pagination
-                    // en amont (Limit = offset + limit), pas de tri C# possible.
-                    q.OrderBy = new[] { ("DatePlayed", SortOrder.Descending) };
-                    q.Limit = offset + limit;
+                    // Pool complet puis tri C# sur la date lue dans UserData : avec un
+                    // terme de recherche, l'ordre SQL « DatePlayed » ressortait croissant
+                    // (S01E01 en tête, observé en prod) — un Limit posé sur cet ordre
+                    // aurait aussi écarté les visionnages les plus récents.
+                    q.Limit = null;
                     foreach (var it in _library.GetItemList(q) ?? Array.Empty<BaseItem>())
                     {
                         if (!MatchesGenres(it.Genres, genreSet, LibSeriesCtx(it))) continue;
@@ -789,6 +832,16 @@ namespace LLM_AI
                             continue;   // chat externe : policy parentale de l'usager résolu
                         libMatches.Add(ToFindResult(it, user));
                     }
+                    if (userData != null)
+                    {
+                        libMatches = OrderByLastPlayedDesc(libMatches, r => LastPlayedOf(r.Lib));
+                        // Un tri « derniers visionnements » ne garde que ce qui a été vu : sans ce
+                        // filtre, un usager qui a peu regardé recevait toute la bibliothèque
+                        // (items jamais lus, sans date) étiquetée « triée par visionnage ».
+                        libMatches = libMatches.Where(r => LastPlayedOf(r.Lib) != null || PlayedOf(r.Lib)).ToList();
+                    }
+                    else
+                        _logger?.Warn("[LLM_AI] find : IUserDataManager indisponible — tri date_played non garanti.");
                 }
                 else
                 {
@@ -886,7 +939,13 @@ namespace LLM_AI
             if (source == "epg")
                 merged = epgMatches.OrderBy(x => x.Epg.StartDate ?? DateTimeOffset.MaxValue).ToList();
             else if (byDatePlayed)
-                merged = libMatches;   // déjà trié côté SQL (DatePlayed desc)
+                merged = libMatches;   // déjà trié par last_played décroissant
+            else if (sortExplicit == null && source == "both")
+                // Sans tri demandé, le tri « recent » placerait en tête les diffusions
+                // les plus lointaines du guide : bibliothèque d'abord, puis le guide
+                // dans l'ordre chronologique.
+                merged = SortFind(libMatches, "recent")
+                    .Concat(epgMatches.OrderBy(x => x.Epg.StartDate ?? DateTimeOffset.MaxValue)).ToList();
             else
                 merged = SortFind(libMatches.Concat(epgMatches).ToList(), sortBy);
 
@@ -918,7 +977,10 @@ namespace LLM_AI
                         path = ParentalUser != null ? null : i.Path,
                         provider_ids = ParentalUser != null ? null : FindProviderIds(i),
                         image_url = ImageUrl(i.InternalId),
-                        date_created = i.DateCreated
+                        date_created = i.DateCreated,
+                        // Dernier visionnage de l'usager du contexte : seule preuve
+                        // qu'un tri date_played est bien un tri par visionnage.
+                        last_played = LastPlayedOf(i)
                     });
                 }
                 else
@@ -950,11 +1012,129 @@ namespace LLM_AI
 
             _logger?.Info("[LLM_AI] find : source={0} lib={1} epg={2} → {3} résultat(s) (tri={4}, offset={5}).",
                 source, libMatches.Count, epgMatches.Count, page.Count, sortBy, offset);
-            // Note EPG bloquée (droit TV en direct) : portée dans la réponse pour
-            // que le LLM sache pourquoi la jambe EPG est vide.
-            return findEpgBlocked != null
-                ? JsonSerializer.Serialize(new { total = merged.Count, results, note = findEpgBlocked }, s_json)
-                : JsonSerializer.Serialize(new { total = merged.Count, results }, s_json);
+            // « searched » : une absence n'est interprétable que si on sait où on a
+            // cherché (jambe EPG sautée ou bloquée = pas de réponse sur le guide).
+            var searched = new List<string>();
+            if (source != "epg") searched.Add("library");
+            if (source != "library" && findEpgBlocked == null) searched.Add("epg");
+            // Notes : EPG bloquée (droit TV en direct) + arguments non reconnus.
+            return JsonSerializer.Serialize(new
+            {
+                total = merged.Count,
+                searched,
+                results,
+                note = JoinNotes(findEpgBlocked, IgnoredArgsNote(args, s_findArgs),
+                    byDatePlayed
+                        ? (merged.Count == 0
+                            ? "Aucun visionnement enregistré pour cet usager."
+                            : "Éléments vus par l'usager, du visionnement le plus récent au plus ancien ; last_played = date du dernier visionnage (série : son dernier épisode vu), absent = vu sans date enregistrée, placé en dernier.")
+                        : null)
+            }, s_json);
+        }
+
+        /// <summary>
+        /// Source effective de <c>find</c>. Sans <c>source</c>, « both » — comme le
+        /// schéma le promet — sauf si l'appelant demande EXPLICITEMENT un tri
+        /// « recent » ou « date_played » (concepts bibliothèque). Le tri par défaut
+        /// n'est pas une demande : l'ancien code le traitait comme telle et
+        /// n'interrogeait alors jamais le guide.
+        /// </summary>
+        internal static string ResolveFindSource(string source, string sortExplicit)
+        {
+            string s = source?.Trim().ToLowerInvariant();
+            if (!string.IsNullOrEmpty(s)) return s;
+            return sortExplicit == "recent" || sortExplicit == "date_played" ? "library" : "both";
+        }
+
+        private static readonly string[] s_findArgs =
+        {
+            "action", "query", "person", "genres", "classification", "source", "user", "watched",
+            "favorites", "sort_by", "min_rating", "types", "type", "limit", "offset"
+        };
+
+        private static readonly string[] s_libraryArgs =
+        {
+            "action", "type", "query", "search", "genre", "sort_by", "min_rating", "limit", "offset"
+        };
+
+        /// <summary>
+        /// Note listant les arguments que l'action ne lit pas, ou null. Un filtre
+        /// ignoré en silence donne au modèle une liste complète qu'il croit filtrée.
+        /// </summary>
+        internal static string IgnoredArgsNote(JsonElement args, string[] allowed)
+        {
+            if (args.ValueKind != JsonValueKind.Object) return null;
+            var ignored = args.EnumerateObject().Select(p => p.Name)
+                .Where(n => !allowed.Contains(n, StringComparer.OrdinalIgnoreCase)).ToList();
+            return ignored.Count == 0
+                ? null
+                : "argument(s) ignoré(s) par cette action : " + string.Join(", ", ignored) + ".";
+        }
+
+        private MediaBrowser.Controller.Library.IUserDataManager ResolveUserData()
+        {
+            try { return _host?.TryResolve<MediaBrowser.Controller.Library.IUserDataManager>(); }
+            catch { return null; }
+        }
+
+        private const int MaxSeriesLastPlayedLookups = 2000;
+
+        /// <summary>
+        /// Date locale du dernier visionnage, ou null (jamais vu, gestionnaire
+        /// indisponible, plafond de séries atteint). Une série ne porte pas de date
+        /// elle-même : on prend celle de son dernier épisode vu (<paramref name="lookupEpisodes"/>).
+        /// Ne lève jamais.
+        /// </summary>
+        private DateTimeOffset? LastPlayedLocal(MediaBrowser.Controller.Library.IUserDataManager userData,
+            User user, BaseItem item, bool lookupEpisodes)
+        {
+            if (userData == null || user == null) return null;
+            try
+            {
+                var lp = userData.GetUserData(user, item)?.LastPlayedDate;
+                if (lp == null && lookupEpisodes && item is MediaBrowser.Controller.Entities.TV.Series)
+                {
+                    var episodes = _library.GetItemList(new InternalItemsQuery
+                    {
+                        User = user,
+                        AncestorIds = new[] { item.InternalId },
+                        IncludeItemTypes = new[] { "Episode" },
+                        IsPlayed = true,
+                        Recursive = true,
+                        EnableTotalRecordCount = false
+                        // NB : aucun autre filtre tableau assigné (piège InternalItemsQuery).
+                    }) ?? Array.Empty<BaseItem>();
+                    foreach (var ep in episodes)
+                    {
+                        var d = userData.GetUserData(user, ep)?.LastPlayedDate;
+                        if (d.HasValue && (lp == null || d > lp)) lp = d;
+                    }
+                }
+                return Local(lp);
+            }
+            catch { return null; }
+        }
+
+        /// <summary>Tri décroissant stable par date ; sans date en dernier.</summary>
+        internal static List<T> OrderByLastPlayedDesc<T>(IEnumerable<T> items, Func<T, DateTimeOffset?> key)
+            => items.OrderByDescending(x => key(x) ?? DateTimeOffset.MinValue).ToList();
+
+        /// <summary>
+        /// Message de refus si le profil demandé n'est pas l'usager connecté du chat
+        /// externe, sinon null. Sans nom (ou son propre nom) : accepté. Le message dit
+        /// quoi faire (omettre « user ») pour éviter au modèle de réessayer à l'aveugle.
+        /// </summary>
+        internal static string ForeignUserRefusal(string requested, string loggedName)
+            => string.IsNullOrWhiteSpace(requested)
+               || string.Equals(requested.Trim(), loggedName, StringComparison.OrdinalIgnoreCase)
+                ? null
+                : "vus/favoris d'un autre usager indisponibles depuis ce canal : omets « user », " +
+                  "seul l'usager connecté est consulté";
+
+        private static string JoinNotes(params string[] notes)
+        {
+            var n = string.Join(" ", notes.Where(x => !string.IsNullOrEmpty(x)));
+            return n.Length == 0 ? null : n;
         }
 
         /// <summary>Tri C# des résultats find (hors date_played, trié côté SQL).</summary>
@@ -990,10 +1170,8 @@ namespace LLM_AI
 
         private FindResult ToFindResult(BaseItem item, User user)
         {
-            // LastPlayedDate n'est pas lisible sans IUserDataManager (non
-            // injecté, pour éviter le ripple des 7 constructeurs de
-            // LlmRunner) : le tri date_played passe côté SQL (OrderBy sur la
-            // query) et la date elle-même n'est pas émise.
+            // Le tri date_played passe côté SQL (OrderBy sur la query) ; la date de
+            // visionnage est lue à l'émission du résultat (LastPlayedLocal).
             return new FindResult { Lib = item };
         }
 
