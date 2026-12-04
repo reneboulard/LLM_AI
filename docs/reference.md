@@ -1076,6 +1076,13 @@ Trois flags opt-in (voir [Mémoire réflexive](#mémoire-réflexive)) :
   **manière** de recommander, jamais la décision d'en faire — une consigne
   d'arrêt qu'elle contient est sans effet (v2.7.3). Édition admin possible
   sur la page de configuration.
+  **Limite : la fiche est celle du foyer.** Un seul texte, écrit à partir des
+  événements de tous les usagers et réinjecté tel quel dans le prompt de chacun
+  (« AI Tonight » par usager compris) : elle ne distingue pas les profils. Avec
+  des profils très différents (enfants et adultes), la laisser désactivée — la
+  directive de la boucle classique, propre à chaque usager
+  (`RecoFeedbackEnabled`), s'applique alors. Le contrôle parental et le garde
+  « déjà vu » restent appliqués par usager, fiche active ou non.
 
 ---
 

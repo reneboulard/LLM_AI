@@ -44,7 +44,8 @@ an explanation in plain language.
   you actually watched, and adjusts its suggestions.
 - **It keeps a notebook**: recommendations, viewings and abandoned shows are noted, and
   it regularly rewrites a short "memory note" about its strategy that it rereads before
-  proposing.
+  proposing. This note describes the household, not each person: if profiles differ a lot
+  (children and adults), leave it disabled.
 - **You stay in control**: any suggestion can be dismissed ("Forget"), and sensitive
   actions stay off until you turn them on.
 

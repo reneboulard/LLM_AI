@@ -45,7 +45,8 @@ consulte des sources externes (fiches de films, web, listes de nouveautés), pui
   ce que vous avez réellement regardé, et ajuste ses suggestions.
 - **Il tient un carnet** : recommandations, visionnages et abandons sont notés, et il
   réécrit régulièrement une courte « fiche mémoire » de sa stratégie qu'il relit avant
-  de proposer.
+  de proposer. Cette fiche décrit le foyer, pas chaque personne : si les profils sont très
+  différents (enfants et adultes), laissez-la désactivée.
 - **Vous gardez la main** : chaque suggestion peut être écartée (bouton « Oublier »),
   et les actions sensibles sont désactivées tant que vous ne les activez pas.
 

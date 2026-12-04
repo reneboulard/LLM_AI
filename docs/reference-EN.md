@@ -1047,6 +1047,12 @@ Three opt-in flags (see [Reflective memory](#reflective-memory)):
   in the prompts. The card steers **how** to recommend, never whether to recommend
   at all — any stop order it contains is void (v2.7.3). Admin-editable on the
   configuration page.
+  **Limit: the card belongs to the household.** One text, written from every
+  user's events and re-injected as-is into each user's prompt (per-user "AI
+  Tonight" included): it does not tell profiles apart. With very different
+  profiles (children and adults), leave it disabled — the classic loop's
+  per-user directive (`RecoFeedbackEnabled`) then applies. Parental control and
+  the "already watched" guard stay applied per user, card on or off.
 
 ---
 
