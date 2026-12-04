@@ -5,7 +5,7 @@
      jour en cas de renommage). -->
 # LLM_AI — Plugin Emby de recommandations par LLM
 
-**Version :** 2.26.0 · **Compatible :** Emby Server 4.9 et 4.10
+**Version :** 2.26.1 · **Compatible :** Emby Server 4.9 et 4.10
 
 > English version: see [README-EN.md](README-EN.md).
 

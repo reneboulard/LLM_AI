@@ -10,6 +10,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.26.1] — 2026-12-04
+
+Version qui rend le chat plus fiable : il retrouve les bons visionnements et les bonnes diffusions.
+
+### Ajouté
+- **Indicateur d'attente dans le chat de l'application compagnon.** « L'IA réfléchit… »
+  clignote doucement après l'envoi, puis est remplacé par la réponse.
+- **Derniers visionnements.** Le chat connaît la date du dernier visionnage de chaque titre
+  (pour une série, celle de son dernier épisode vu) et peut lister ce que vous avez regardé
+  récemment, du plus récent au plus ancien.
+
+### Modifié
+- **Le chat cherche aussi dans le guide TV.** Sans précision, une recherche couvre la
+  bibliothèque et le guide TV, au lieu de la bibliothèque seule.
+- **Chat de l'application compagnon : vos visionnements seulement.** Les titres vus, les
+  favoris et les dates sont ceux du profil connecté ; demander ceux d'un autre profil est refusé.
+- **Fiche mémoire.** La documentation précise qu'elle décrit le foyer, pas un profil.
+
+### Corrigé
+- **Accents dans les réponses de l'IA.** Les accents et apostrophes ne s'affichent plus sous
+  forme de codes (par exemple « \u00EA ») dans le chat.
+- **Filtres ignorés signalés.** Quand une recherche du chat contient un critère non reconnu,
+  l'IA en est avertie au lieu de répondre comme s'il avait été appliqué.
+
 ## [2.26.0] — 2026-12-02
 
 Version qui rend la configuration plus claire et le journal d'Emby plus facile à maîtriser.
@@ -32,6 +56,29 @@ Version qui rend la configuration plus claire et le journal d'Emby plus facile �
 - **Réponses de l'IA plus souvent réparées.** Quand la réponse de l'IA oublie des virgules
   entre les éléments, elle est réparée sur place au lieu de redemander une réponse au modèle :
   les recommandations arrivent plus vite.
+
+## [2.26.1] — 2026-12-04
+
+This release makes the chat more reliable: it finds the right viewings and the right broadcasts.
+
+### Added
+- **Waiting indicator in the companion app chat.** "The AI is thinking…" blinks gently after
+  sending, then is replaced by the answer.
+- **Last viewings.** The chat knows the last-watched date of each title (for a series, that of
+  its last watched episode) and can list what you watched recently, newest first.
+
+### Changed
+- **The chat also searches the TV guide.** Without specifics, a search covers the library and
+  the TV guide instead of the library only.
+- **Companion app chat: your viewings only.** Watched titles, favorites and dates are those of
+  the signed-in profile; asking for another profile's is refused.
+- **Memory card.** The documentation states that it describes the household, not a single profile.
+
+### Fixed
+- **Accents in AI replies.** Accents and apostrophes no longer show up as codes (for example
+  "\u00EA") in the chat.
+- **Ignored filters are flagged.** When a chat search contains an unrecognized criterion, the AI
+  is told instead of answering as if it had been applied.
 
 ## [2.26.0] — 2026-12-02
 
